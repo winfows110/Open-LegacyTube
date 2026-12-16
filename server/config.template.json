@@ -1,0 +1,23 @@
+{
+  "_readme": "Open Legacy Tube 設定テンプレート / settings template. 初回起動時に config.json が自動作成されます。'_' で始まるキーは無視されます。 / config.json is created on first run. Keys starting with '_' are ignored.",
+  "_host": "127.0.0.1 = ローカル専用 / local only,  0.0.0.0 = LAN・外部公開・リバースプロキシ / LAN, public, reverse proxy",
+  "_serve_dir": "LegacyTube.html を置くフォルダ。相対パスはこのプログラムの場所が基準 / folder holding LegacyTube.html (relative to this program)",
+  "_github_repo": "更新元リポジトリ owner/repo (例: octocat/LegacyTube) / update source, e.g. octocat/LegacyTube",
+  "_github_token": "任意。API レート制限の緩和用 (環境変数 GITHUB_TOKEN でも可) / optional, raises the API rate limit",
+  "_backup_keep": "保持するバックアップ数 (0 = 無制限) / number of backups to keep (0 = unlimited)",
+
+  "language": "ja",
+  "host": "127.0.0.1",
+  "port": 8080,
+  "serve_dir": "www",
+  "cors": false,
+  "access_log": true,
+  "log_file": "",
+  "github_repo": "",
+  "github_token": "",
+  "current_version": "0.0.0",
+  "include_prerelease": false,
+  "auto_update_on_start": false,
+  "backup_keep": 5,
+  "timeout": 20
+}
