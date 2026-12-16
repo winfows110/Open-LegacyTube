@@ -1,0 +1,3315 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy Tube - ロング動画専用</title>
+<link rel="icon" href="data:,">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: #0f0f0f;
+  color: #f1f1f1;
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  padding-bottom: 62px;
+}
+a { color: #3ea6ff; }
+button, input, select { font-family: inherit; font-size: 15px; }
+button { cursor: pointer; }
+
+/* Header */
+.topbar {
+  background: #0f0f0f;
+  border-bottom: 1px solid #272727;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+.logo { float: left; line-height: 40px; font-size: 20px; font-weight: bold; letter-spacing: -0.5px; }
+.logo-badge {
+  display: inline-block;
+  background: #ff0000;
+  color: #fff;
+  border-radius: 6px;
+  padding: 1px 7px;
+  margin-right: 6px;
+  font-size: 15px;
+  line-height: 26px;
+  vertical-align: middle;
+}
+.logo-sub { font-size: 11px; color: #aaa; font-weight: normal; margin-left: 6px; letter-spacing: 0; }
+.btn-settings {
+  float: right;
+  background: #272727;
+  color: #f1f1f1;
+  border: 1px solid #3d3d3d;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 40px;
+  text-align: center;
+}
+.btn-settings:active { background: #3d3d3d; }
+.btn-settings svg { width: 22px; height: 22px; vertical-align: middle; }
+
+/* Search */
+.search-area { padding: 12px 12px 4px 12px; max-width: 920px; margin: 0 auto; }
+.search-row { display: table; width: 100%; border-collapse: separate; }
+.search-cell-input { display: table-cell; vertical-align: middle; }
+.search-cell-btn { display: table-cell; width: 76px; vertical-align: middle; padding-left: 8px; }
+#searchInput {
+  width: 100%;
+  height: 44px;
+  background: #121212;
+  border: 1px solid #303030;
+  border-radius: 22px;
+  color: #f1f1f1;
+  padding: 0 16px;
+  outline: none;
+}
+#searchInput:focus { border-color: #1c62b9; }
+.btn-search {
+  width: 100%;
+  height: 44px;
+  background: #272727;
+  color: #f1f1f1;
+  border: 1px solid #303030;
+  border-radius: 22px;
+}
+.btn-search:active { background: #3d3d3d; }
+.btn-search svg { width: 18px; height: 18px; vertical-align: -3px; margin-right: 2px; }
+.quick-words { padding: 6px 2px 0 2px; }
+.chip {
+  display: inline-block;
+  background: #272727;
+  color: #f1f1f1;
+  border: 0;
+  border-radius: 8px;
+  min-height: 36px;
+  padding: 6px 12px;
+  margin: 0 6px 6px 0;
+  font-size: 13px;
+}
+
+/* Filter + tabs */
+.controls { max-width: 920px; margin: 0 auto; padding: 8px 12px 0 12px; }
+.filter-label { font-size: 12px; color: #aaa; margin: 4px 0 6px 0; }
+.filter-btn {
+  background: #272727;
+  color: #f1f1f1;
+  border: 0;
+  border-radius: 8px;
+  min-height: 38px;
+  padding: 7px 14px;
+  margin: 0 6px 8px 0;
+  font-size: 14px;
+}
+.filter-btn.active { background: #f1f1f1; color: #0f0f0f; font-weight: bold; }
+.tabs { border-bottom: 1px solid #272727; margin-top: 4px; }
+.tab-btn {
+  background: transparent;
+  color: #aaa;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 15px;
+}
+.tab-btn.active { color: #f1f1f1; border-bottom-color: #ff0000; font-weight: bold; }
+
+/* Player */
+#playerArea {
+  display: none;
+  background: #000;
+  border-bottom: 1px solid #272727;
+}
+.player-inner { max-width: 1240px; margin: 0 auto; }
+.player-layout { display: -webkit-flex; display: flex; }
+.player-main { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; }
+.player-side {
+  width: 360px;
+  -webkit-flex: 0 0 360px;
+  flex: 0 0 360px;
+  padding: 12px;
+}
+.player-frame-wrap { position: relative; width: 100%; height: 0; padding-bottom: 56.25%; background: #000; }
+#playerFrame { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.player-meta { padding: 10px 12px 12px 12px; }
+#playerTitle { margin: 0 0 10px 0; font-size: 16px; font-weight: bold; word-break: break-all; }
+.channel-row {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  margin: 0 0 12px 0;
+}
+.channel-avatar {
+  display: inline-block;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+  background: #444;
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  -webkit-flex: 0 0 40px;
+  flex: 0 0 40px;
+}
+.channel-name { font-size: 14px; font-weight: bold; padding-left: 10px; word-break: break-all; }
+.channel-row { cursor: pointer; }
+.channel-avatar-img { width: 40px; height: 40px; border-radius: 50%; background: #272727; -webkit-flex: 0 0 40px; flex: 0 0 40px; }
+.channel-go { color: #aaa; font-size: 22px; padding-left: 6px; }
+.card-channel-row { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; cursor: pointer; padding: 2px 0; }
+.channel-mini-img { width: 24px; height: 24px; border-radius: 50%; background: #272727; -webkit-flex: 0 0 24px; flex: 0 0 24px; }
+.channel-mini-fallback { display: inline-block; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: #444; color: #fff; font-size: 12px; font-weight: bold; -webkit-flex: 0 0 24px; flex: 0 0 24px; }
+.card-channel-name { font-size: 13px; color: #aaa; padding-left: 8px; word-break: break-all; }
+.card-channel-row:active .card-channel-name, .channel-row:active .channel-name { color: #fff; text-decoration: underline; }
+/* Channel view */
+#channelView { padding-top: 4px; }
+.channel-header { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; padding: 14px 0 12px 0; border-bottom: 1px solid #272727; }
+.channel-view-icon { width: 64px; height: 64px; border-radius: 50%; background: #272727; -webkit-flex: 0 0 64px; flex: 0 0 64px; }
+.channel-view-fallback { display: inline-block; width: 64px; height: 64px; line-height: 64px; text-align: center; border-radius: 50%; background: #444; color: #fff; font-size: 26px; font-weight: bold; -webkit-flex: 0 0 64px; flex: 0 0 64px; }
+.channel-header-info { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; padding-left: 12px; }
+.channel-view-name { font-size: 18px; margin: 0 0 4px 0; word-break: break-all; }
+.channel-view-meta { font-size: 12px; color: #aaa; margin: 0; word-break: break-all; }
+.channel-tabs { border-bottom: 1px solid #272727; margin-top: 2px; }
+.channel-tab-btn { background: transparent; color: #aaa; border: 0; border-bottom: 3px solid transparent; min-height: 44px; padding: 8px 18px; font-size: 15px; }
+.channel-tab-btn.active { color: #f1f1f1; border-bottom-color: #ff0000; font-weight: bold; }
+#channelStatus { color: #aaa; font-size: 13px; margin: 10px 0 4px 0; }
+#channelVideoList { overflow: hidden; }
+.rec-heading { font-size: 15px; margin: 0 0 10px 0; }
+.rec-item { display: -webkit-flex; display: flex; margin-bottom: 12px; cursor: pointer; }
+.rec-thumb { width: 150px; -webkit-flex: 0 0 150px; flex: 0 0 150px; }
+.rec-thumb img { display: block; width: 100%; height: auto; border-radius: 8px; background: #272727; }
+.rec-info { -webkit-flex: 1 1 auto; flex: 1 1 auto; min-width: 0; padding-left: 10px; }
+.rec-title { margin: 0 0 4px 0; font-size: 13px; font-weight: bold; line-height: 1.4; word-break: break-all; }
+.rec-channel { margin: 0; font-size: 12px; color: #aaa; word-break: break-all; }
+.rec-date { margin: 0; font-size: 12px; color: #717171; }
+.rec-empty { color: #aaa; font-size: 13px; margin: 0; }
+@media (max-width: 860px) {
+  .player-layout { display: block; }
+  .player-side { width: auto; }
+}
+.btn-external {
+  display: inline-block;
+  background: #ff0000;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 20px;
+  min-height: 40px;
+  line-height: 40px;
+  padding: 0 16px;
+  margin: 0 8px 8px 0;
+  font-size: 14px;
+  font-weight: bold;
+}
+.btn-sub {
+  display: inline-block;
+  background: #272727;
+  color: #f1f1f1;
+  border: 1px solid #3d3d3d;
+  border-radius: 20px;
+  min-height: 40px;
+  padding: 8px 16px;
+  margin: 0 8px 8px 0;
+  font-size: 14px;
+  vertical-align: top;
+}
+
+/* Settings screen (independent view: menu left, detail right;
+   on narrow screens the menu becomes a list that opens each pane) */
+#settingsView { max-width: 920px; margin: 0 auto; }
+.settings-header {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: center;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #272727;
+}
+.settings-back-btn {
+  background: transparent;
+  border: 0;
+  color: #f1f1f1;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  text-align: left;
+}
+.settings-back-btn svg { width: 24px; height: 24px; vertical-align: middle; }
+.settings-title { font-size: 17px; font-weight: bold; }
+.settings-layout {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-align-items: flex-start;
+  align-items: flex-start;
+}
+#settingsMenu {
+  width: 200px;
+  -webkit-flex: 0 0 200px;
+  flex: 0 0 200px;
+  padding: 12px 8px;
+  border-right: 1px solid #272727;
+}
+.settings-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: #f1f1f1;
+  border: 0;
+  border-radius: 8px;
+  min-height: 48px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+.settings-menu-item.active { background: #272727; font-weight: bold; }
+#settingsDetail {
+  -webkit-flex: 1 1 auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 14px 16px 24px 16px;
+}
+.settings-pane h3 { font-size: 16px; margin: 0 0 10px 0; }
+#settingsBackToList {
+  display: none;
+  background: transparent;
+  border: 0;
+  color: #3ea6ff;
+  min-height: 44px;
+  padding: 6px 0;
+  font-size: 14px;
+  text-align: left;
+}
+#settingsBackToList svg { width: 18px; height: 18px; vertical-align: -3px; margin-right: 4px; }
+.theme-btn {
+  background: #272727;
+  color: #f1f1f1;
+  border: 1px solid #3d3d3d;
+  border-radius: 20px;
+  min-height: 44px;
+  padding: 10px 22px;
+  margin: 0 8px 8px 0;
+  font-size: 14px;
+}
+.theme-btn.active { background: #f1f1f1; color: #0f0f0f; font-weight: bold; border-color: #f1f1f1; }
+.info-app-name { font-size: 20px; font-weight: bold; margin: 0 0 4px 0; }
+@media (max-width: 719px) {
+  .settings-layout { display: block; }
+  #settingsMenu { width: auto; border-right: 0; padding: 8px 12px; }
+  .settings-menu-item { border-bottom: 1px solid #272727; border-radius: 0; min-height: 56px; font-size: 16px; }
+  .settings-menu-item.active { background: transparent; font-weight: normal; }
+  #settingsDetail { display: none; }
+  #settingsView.detail-open #settingsMenu { display: none; }
+  #settingsView.detail-open #settingsDetail { display: block; }
+  #settingsView.detail-open #settingsBackToList { display: block; }
+}
+.settings-note { color: #aaa; font-size: 13px; margin: 0 0 12px 0; }
+.field-label { display: block; font-size: 13px; color: #ddd; margin: 14px 0 6px 0; font-weight: bold; }
+.field-input {
+  width: 100%;
+  height: 44px;
+  background: #121212;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  color: #f1f1f1;
+  padding: 0 12px;
+}
+.field-help { font-size: 12px; color: #888; margin: 6px 0 0 0; word-break: break-all; }
+.btn-save {
+  background: #ff0000;
+  color: #fff;
+  border: 0;
+  border-radius: 20px;
+  min-height: 44px;
+  padding: 10px 22px;
+  font-weight: bold;
+  margin: 16px 8px 0 0;
+}
+.btn-cancel {
+  background: #272727;
+  color: #f1f1f1;
+  border: 1px solid #3d3d3d;
+  border-radius: 20px;
+  min-height: 44px;
+  padding: 10px 18px;
+  margin-top: 16px;
+}
+#settingsMsg { color: #6fdc73; font-size: 13px; margin: 10px 0 0 0; min-height: 18px; }
+.backup-text {
+  width: 100%;
+  min-height: 90px;
+  background: #121212;
+  border: 1px solid #303030;
+  border-radius: 8px;
+  color: #f1f1f1;
+  padding: 8px;
+  font-size: 12px;
+  word-break: break-all;
+}
+.backup-file { margin: 6px 0 10px 0; color: #ddd; font-size: 13px; }
+#exportDownloadLink {
+  display: none;
+  background: #272727;
+  color: #f1f1f1;
+  border: 1px solid #3d3d3d;
+  border-radius: 20px;
+  min-height: 44px;
+  padding: 10px 18px;
+  margin: 16px 8px 0 0;
+  text-decoration: none;
+  vertical-align: top;
+}
+#backupStatus { color: #6fdc73; font-size: 13px; margin: 10px 0 0 0; min-height: 18px; }
+#backupStatus.error { color: #ff8a80; }
+
+/* List */
+.main { max-width: 920px; margin: 0 auto; padding: 6px 12px 24px 12px; }
+#statusMsg { color: #aaa; font-size: 14px; padding: 14px 2px; }
+#statusMsg.error { color: #ff8a80; }
+#videoList { overflow: hidden; }
+.video-card {
+  background: transparent;
+  padding: 10px 0 14px 0;
+  border-bottom: 1px solid #1f1f1f;
+  overflow: hidden;
+}
+.thumb-wrap { position: relative; cursor: pointer; }
+.thumb-img { display: block; width: 100%; height: auto; border-radius: 10px; background: #272727; }
+.play-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  background: #000;
+  background: rgba(0,0,0,0.8);
+  color: #fff;
+  font-size: 12px;
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+.video-info { padding: 8px 2px 0 2px; overflow: hidden; }
+.video-title {
+  margin: 0 0 4px 0;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.4;
+  cursor: pointer;
+  word-break: break-all;
+}
+.video-channel { margin: 0; font-size: 13px; color: #aaa; word-break: break-all; }
+.video-date { margin: 0; font-size: 12px; color: #717171; }
+.btn-fav {
+  float: right;
+  background: #272727;
+  color: #f1f1f1;
+  border: 1px solid #3d3d3d;
+  border-radius: 18px;
+  min-height: 38px;
+  min-width: 44px;
+  padding: 6px 12px;
+  margin: 6px 0 0 8px;
+  font-size: 14px;
+}
+.btn-fav.is-fav { background: #3d2e00; border-color: #8a6d00; color: #ffd60a; }
+#loadMoreBtn, #homeLoadMoreBtn {
+  display: none;
+  width: 100%;
+  background: #272727;
+  color: #f1f1f1;
+  border: 1px solid #3d3d3d;
+  border-radius: 22px;
+  min-height: 44px;
+  padding: 10px;
+  margin-top: 14px;
+}
+.empty-box {
+  border: 1px dashed #3d3d3d;
+  border-radius: 10px;
+  padding: 18px 14px;
+  color: #aaa;
+  font-size: 14px;
+  margin-top: 12px;
+}
+.empty-box strong { color: #f1f1f1; }
+.footer-note { max-width: 920px; margin: 0 auto; padding: 0 12px 28px 12px; color: #717171; font-size: 12px; }
+
+/* Bottom navigation */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #0f0f0f;
+  border-top: 1px solid #272727;
+  display: -webkit-flex;
+  display: flex;
+  z-index: 50;
+}
+.bottom-nav-btn {
+  -webkit-flex: 1 1 0;
+  flex: 1 1 0;
+  background: transparent;
+  border: 0;
+  color: #aaa;
+  min-height: 54px;
+  padding: 6px 0 8px 0;
+  font-size: 13px;
+}
+.bottom-nav-btn:active { background: #1f1f1f; }
+.bottom-nav-btn.active { color: #f1f1f1; font-weight: bold; }
+.nav-icon { display: block; font-size: 18px; line-height: 1.3; }
+.nav-icon svg { display: block; width: 20px; height: 20px; margin: 0 auto 2px auto; }
+#navCloseBtn { display: none; color: #ff8a80; }
+
+/* Home recommendations */
+#homeSection { border-bottom: 1px solid #272727; padding-bottom: 6px; margin-bottom: 4px; }
+.home-heading { font-size: 16px; margin: 10px 0 4px 0; }
+.home-note { color: #aaa; font-size: 13px; margin: 0 0 8px 0; }
+#homeRecStatus { color: #aaa; font-size: 13px; margin: 0 0 4px 0; }
+#homeRecList { overflow: hidden; }
+.history-label { font-size: 12px; color: #aaa; margin: 8px 0 6px 0; }
+.history-chip {
+  display: inline-block;
+  background: #1f1f1f;
+  color: #ddd;
+  border: 1px solid #3d3d3d;
+  border-radius: 14px;
+  min-height: 34px;
+  padding: 5px 12px;
+  margin: 0 6px 6px 0;
+  font-size: 13px;
+}
+.btn-clear-history {
+  background: transparent;
+  color: #888;
+  border: 0;
+  min-height: 34px;
+  padding: 5px 6px;
+  font-size: 12px;
+  text-decoration: underline;
+}
+
+.section-heading { font-size: 16px; margin: 12px 0 6px 0; }
+.channel-sub-row { margin: 10px 0 4px 0; }
+#subList { overflow: hidden; }
+#playHistoryList { overflow: hidden; }
+.lib-tabs { display: flex; margin: 10px 0 4px 0; border-bottom: 2px solid #333; }
+.lib-tab-btn { flex: 1; min-width: 0; overflow: hidden; background: transparent; color: #aaa; border: 0; border-bottom: 2px solid transparent; margin-bottom: -2px; min-height: 44px; padding: 8px 2px; font-size: 13px; white-space: nowrap; }
+.lib-tab-btn.active { color: #f1f1f1; border-bottom-color: #ff0000; font-weight: bold; }
+@media (max-width: 360px) { .lib-tab-btn { font-size: 12px; padding: 8px 1px; } }
+.sub-row-wrap { display: flex; align-items: center; }
+.sub-row-wrap .card-channel-row { flex: 1; min-width: 0; }
+.sub-row-wrap .card-channel-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn-unsub { background: transparent; color: #aaa; border: 1px solid #3d3d3d; border-radius: 14px; min-height: 32px; padding: 4px 10px; font-size: 12px; margin-left: 6px; white-space: nowrap; flex-shrink: 0; }
+.date-group-heading { font-size: 14px; color: #aaa; margin: 14px 0 6px 0; padding-bottom: 4px; border-bottom: 1px solid #333; }
+.lib-filter-row { margin: 8px 0 4px 0; }
+.btn-cal { display: inline-block; background: #272727; color: #f1f1f1; border: 1px solid #3d3d3d; border-radius: 20px; min-height: 36px; padding: 6px 12px; margin: 0 8px 8px 0; font-size: 13px; vertical-align: top; }
+.btn-cal svg { vertical-align: -3px; margin-right: 4px; }
+.filter-label { color: #aaa; font-size: 13px; }
+.date-picker { background: #1f1f1f; border: 1px solid #3d3d3d; border-radius: 8px; padding: 10px; margin: 0 0 8px 0; }
+.date-picker select { background: #272727; color: #f1f1f1; border: 1px solid #3d3d3d; border-radius: 4px; min-height: 36px; font-size: 14px; margin: 0 2px 8px 0; }
+.history-chip-row { display: inline-block; margin: 0 6px 6px 0; }
+.history-chip-joined { border-radius: 14px 0 0 14px; margin-right: 0; }
+.history-chip-del { display: inline-block; background: #1f1f1f; color: #aaa; border: 1px solid #3d3d3d; border-left: 0; border-radius: 0 14px 14px 0; min-height: 34px; min-width: 28px; padding: 5px 8px; font-size: 14px; vertical-align: top; }
+#libraryStatus { color: #aaa; font-size: 13px; margin: 0 0 4px 0; }
+#libraryList { overflow: hidden; }
+#searchResultsSection { padding-top: 2px; }
+#homeEmptyBox { text-align: left; }
+.btn-go-search {
+  background: #ff0000;
+  color: #fff;
+  border: 0;
+  border-radius: 20px;
+  min-height: 40px;
+  padding: 8px 18px;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+@media (min-width: 700px) {
+  .video-card { float: left; width: 48%; margin-right: 4%; border-bottom: 0; }
+  .video-card:nth-child(2n) { margin-right: 0; }
+  #videoList:after { content: ""; display: block; clear: both; }
+  #homeRecList:after { content: ""; display: block; clear: both; }
+  #libraryList:after { content: ""; display: block; clear: both; }
+  #channelVideoList:after { content: ""; display: block; clear: both; }
+}
+
+/* Light theme (body.light-theme; dark is the default above) */
+body.light-theme { background: #ffffff; color: #0f0f0f; }
+body.light-theme a { color: #065fd4; }
+body.light-theme .topbar { background: #ffffff; border-bottom-color: #e5e5e5; }
+body.light-theme .logo-sub { color: #606060; }
+body.light-theme .btn-settings { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .btn-settings:active { background: #e5e5e5; }
+body.light-theme #searchInput { background: #ffffff; border-color: #d9d9d9; color: #0f0f0f; }
+body.light-theme .btn-search { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .btn-search:active { background: #e5e5e5; }
+body.light-theme .chip { background: #f2f2f2; color: #0f0f0f; }
+body.light-theme .filter-label { color: #606060; }
+body.light-theme .filter-btn { background: #f2f2f2; color: #0f0f0f; }
+body.light-theme .filter-btn.active { background: #0f0f0f; color: #ffffff; }
+body.light-theme .tabs { border-bottom-color: #e5e5e5; }
+body.light-theme .tab-btn { color: #606060; }
+body.light-theme .tab-btn.active { color: #0f0f0f; }
+body.light-theme #playerArea { background: #ffffff; border-bottom-color: #e5e5e5; }
+body.light-theme .channel-avatar,
+body.light-theme .channel-mini-fallback,
+body.light-theme .channel-view-fallback { background: #bdbdbd; }
+body.light-theme .channel-avatar-img,
+body.light-theme .channel-mini-img,
+body.light-theme .channel-view-icon,
+body.light-theme .thumb-img,
+body.light-theme .rec-thumb img { background: #f2f2f2; }
+body.light-theme .channel-go { color: #606060; }
+body.light-theme .card-channel-name { color: #606060; }
+body.light-theme .card-channel-row:active .card-channel-name,
+body.light-theme .channel-row:active .channel-name { color: #0f0f0f; }
+body.light-theme .channel-header { border-bottom-color: #e5e5e5; }
+body.light-theme .channel-view-meta { color: #606060; }
+body.light-theme .channel-tabs { border-bottom-color: #e5e5e5; }
+body.light-theme .channel-tab-btn { color: #606060; }
+body.light-theme .channel-tab-btn.active { color: #0f0f0f; }
+body.light-theme #channelStatus { color: #606060; }
+body.light-theme .rec-channel { color: #606060; }
+body.light-theme .rec-date { color: #909090; }
+body.light-theme .rec-empty { color: #606060; }
+body.light-theme .btn-sub { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .settings-header { border-bottom-color: #e5e5e5; }
+body.light-theme .settings-back-btn { color: #0f0f0f; }
+body.light-theme #settingsMenu { border-right-color: #e5e5e5; }
+body.light-theme .settings-menu-item { color: #0f0f0f; }
+body.light-theme .settings-menu-item.active { background: #f2f2f2; }
+body.light-theme .settings-note { color: #606060; }
+body.light-theme .field-label { color: #0f0f0f; }
+body.light-theme .field-input { background: #ffffff; border-color: #d9d9d9; color: #0f0f0f; }
+body.light-theme .field-help { color: #606060; }
+body.light-theme .btn-cancel { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme #settingsMsg,
+body.light-theme #backupStatus { color: #1e7d32; }
+body.light-theme #backupStatus.error { color: #c62828; }
+body.light-theme .backup-text { background: #ffffff; border-color: #d9d9d9; color: #0f0f0f; }
+body.light-theme .backup-file { color: #0f0f0f; }
+body.light-theme #exportDownloadLink { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .theme-btn { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .theme-btn.active { background: #0f0f0f; color: #ffffff; border-color: #0f0f0f; }
+body.light-theme #settingsBackToList { color: #065fd4; }
+@media (max-width: 719px) {
+  body.light-theme .settings-menu-item { border-bottom-color: #e5e5e5; }
+  body.light-theme .settings-menu-item.active { background: transparent; }
+}
+body.light-theme #statusMsg { color: #606060; }
+body.light-theme #statusMsg.error { color: #c62828; }
+body.light-theme .video-card { border-bottom-color: #e5e5e5; }
+body.light-theme .video-channel { color: #606060; }
+body.light-theme .video-date { color: #909090; }
+body.light-theme .btn-fav { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .btn-fav.is-fav { background: #fff3c4; border-color: #d9a400; color: #7a5c00; }
+body.light-theme #loadMoreBtn,
+body.light-theme #homeLoadMoreBtn { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .empty-box { border-color: #d9d9d9; color: #606060; }
+body.light-theme .empty-box strong { color: #0f0f0f; }
+body.light-theme .footer-note { color: #909090; }
+body.light-theme .bottom-nav { background: #ffffff; border-top-color: #e5e5e5; }
+body.light-theme .bottom-nav-btn { color: #606060; }
+body.light-theme .bottom-nav-btn:active { background: #f2f2f2; }
+body.light-theme .bottom-nav-btn.active { color: #0f0f0f; }
+body.light-theme #navCloseBtn { color: #c62828; }
+body.light-theme #homeSection { border-bottom-color: #e5e5e5; }
+body.light-theme .home-note,
+body.light-theme #homeRecStatus,
+body.light-theme .history-label { color: #606060; }
+body.light-theme .history-chip { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .btn-clear-history { color: #606060; }
+body.light-theme .lib-tabs { border-bottom-color: #e5e5e5; }
+body.light-theme .lib-tab-btn { color: #606060; }
+body.light-theme .lib-tab-btn.active { color: #0f0f0f; }
+body.light-theme .btn-unsub { color: #606060; border-color: #d9d9d9; }
+body.light-theme .date-group-heading { color: #606060; border-bottom-color: #e5e5e5; }
+body.light-theme .btn-cal { background: #f2f2f2; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .date-picker { background: #f9f9f9; border-color: #d9d9d9; }
+body.light-theme .date-picker select { background: #ffffff; color: #0f0f0f; border-color: #d9d9d9; }
+body.light-theme .history-chip-del { background: #f2f2f2; color: #606060; border-color: #d9d9d9; }
+body.light-theme #libraryStatus { color: #606060; }
+</style>
+</head>
+<body>
+<script>try{if(window.localStorage&&localStorage.getItem('longtube_theme')==='light'){document.body.className='light-theme';}}catch(e){}</script>
+
+<div class="topbar" id="topBar">
+  <div class="logo"><span class="logo-badge">&#9654;</span>Legacy Tube<span class="logo-sub">ロング動画専用</span></div>
+  <button type="button" class="btn-settings" id="settingsBtn" aria-label="設定" title="設定"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" fill="currentColor"/></svg></button>
+</div>
+
+<div id="settingsView" style="display:none;">
+  <div class="settings-header">
+    <button type="button" class="settings-back-btn" id="settingsBackBtn" aria-label="戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg></button>
+    <span class="settings-title">設定</span>
+  </div>
+  <div class="settings-layout">
+    <div id="settingsMenu">
+      <button type="button" class="settings-menu-item active" id="settingsMenuBasic">基本</button>
+      <button type="button" class="settings-menu-item" id="settingsMenuAppearance">外観</button>
+      <button type="button" class="settings-menu-item" id="settingsMenuBackup">バックアップ</button>
+      <button type="button" class="settings-menu-item" id="settingsMenuInfo">情報</button>
+    </div>
+    <div id="settingsDetail">
+      <button type="button" id="settingsBackToList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>項目一覧へ戻る</button>
+
+      <div class="settings-pane" id="settingsPaneBasic">
+        <h3>基本</h3>
+        <p class="settings-note">APIキーと埋め込みプレイヤーのURLは、この端末のブラウザ（localStorage）にだけ保存されます。</p>
+
+        <label class="field-label" for="apiKeyInput">YouTube Data API v3 キー</label>
+        <input type="text" class="field-input" id="apiKeyInput" placeholder="AIza..." autocomplete="off">
+        <p class="field-help">Google Cloud Console で YouTube Data API v3 を有効化して取得したキーを入力してください。未設定では検索できません。</p>
+
+        <label class="field-label" for="embedBaseInput">埋め込みプレイヤーのベースURL</label>
+        <input type="text" class="field-input" id="embedBaseInput" placeholder="https://example.com/embed/" autocomplete="off">
+        <p class="field-help">再生時は「ベースURL + 動画ID」を iframe の src にします。末尾のスラッシュまで含めて、ご利用のプレイヤーに合わせて入力してください。</p>
+
+        <button type="button" class="btn-save" id="saveSettingsBtn">保存する</button>
+        <p id="settingsMsg"></p>
+      </div>
+
+      <div class="settings-pane" id="settingsPaneAppearance" style="display:none;">
+        <h3>外観</h3>
+        <p class="settings-note">画面のテーマを切り替えます。選択はこの端末に保存され、次回も反映されます。</p>
+        <button type="button" class="theme-btn active" id="themeDarkBtn">ダーク</button>
+        <button type="button" class="theme-btn" id="themeLightBtn">ライト</button>
+      </div>
+
+      <div class="settings-pane" id="settingsPaneBackup" style="display:none;">
+        <h3>バックアップ</h3>
+        <p class="settings-note">登録チャンネル・お気に入り・再生履歴・検索履歴・埋め込みプレイヤーのベースURL・APIキーを、1つのJSONにまとめて保存・復元できます。APIキーはJSONの中ではバイト配列に変換して格納されます。</p>
+
+        <label class="field-label" for="exportText">エクスポート</label>
+        <button type="button" class="btn-cancel" id="exportBtn">JSONを作成</button>
+        <a id="exportDownloadLink" href="#" download="legacytube-backup.json">JSONをダウンロード</a>
+        <textarea class="backup-text" id="exportText" readonly="readonly" placeholder="「JSONを作成」を押すとここに表示されます。タップで全選択できます。"></textarea>
+        <p class="field-help">ダウンロードできない環境では、上のテキストをコピーして保存してください。</p>
+
+        <label class="field-label" for="importText">読み込み（復元）</label>
+        <input type="file" class="backup-file" id="importFile" accept=".json,application/json,text/plain">
+        <textarea class="backup-text" id="importText" placeholder="JSONファイルを選ぶか、JSONテキストを貼り付けてください"></textarea>
+        <button type="button" class="btn-cancel" id="importBtn">JSONを読み込む</button>
+        <p id="backupStatus"></p>
+      </div>
+
+      <div class="settings-pane" id="settingsPaneInfo" style="display:none;">
+        <h3>情報</h3>
+        <p class="info-app-name">Legacy Tube</p>
+        <p class="settings-note" id="appVersionText">バージョン 1.0.0</p>
+        <p class="settings-note">ロング動画専用のYouTubeクライアントです。Android 5.0のWebViewでも軽快に動くよう、単一のHTMLファイルで作られています。</p>
+        <p class="settings-note">お気に入り・履歴・設定などのデータは、この端末のブラウザ（localStorage）にだけ保存されます。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="playerArea">
+  <div class="player-inner">
+    <div class="player-layout">
+      <div class="player-main">
+        <div class="player-frame-wrap">
+          <iframe id="playerFrame" src="" allowfullscreen="allowfullscreen" title="動画プレイヤー"></iframe>
+        </div>
+        <div class="player-meta">
+          <p id="playerTitle"></p>
+          <div class="channel-row" id="playerChannelRow" title="チャンネル画面を開く">
+            <img class="channel-avatar-img" id="playerChannelIcon" alt="" style="display:none;" data-channel-icon-for="">
+            <span class="channel-avatar" id="playerChannelAvatar" data-channel-fallback-for="">?</span>
+            <span class="channel-name" id="playerChannel"></span>
+            <span class="channel-go">&#8250;</span>
+          </div>
+          <a class="btn-external" id="externalLink" href="#" target="_blank" rel="noopener">外部ブラウザで開く &#8599;</a>
+          <button type="button" class="btn-sub" id="favPlayerBtn">&#9734; お気に入り</button>
+          <p class="field-help">WebView 内で再生できない場合は「外部ブラウザで開く」をお試しください（同じURLが開きます）。</p>
+        </div>
+      </div>
+      <div class="player-side">
+        <h3 class="rec-heading">おすすめ</h3>
+        <div id="recList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="search-area" id="searchArea" style="display:none;">
+  <form id="searchForm" action="#" method="get">
+    <div class="search-row">
+      <div class="search-cell-input">
+        <input type="search" id="searchInput" placeholder="ロング動画を検索" autocomplete="off">
+      </div>
+      <div class="search-cell-btn">
+        <button type="submit" class="btn-search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg> 検索</button>
+      </div>
+    </div>
+  </form>
+  <div class="quick-words">
+    <button type="button" class="chip" data-q="作業用BGM 1時間">作業用BGM 1時間</button>
+    <button type="button" class="chip" data-q="ドキュメンタリー">ドキュメンタリー</button>
+    <button type="button" class="chip" data-q="ゲーム実況">ゲーム実況</button>
+    <button type="button" class="chip" data-q="ライブ配信 アーカイブ">ライブ配信</button>
+  </div>
+</div>
+
+<div class="controls" id="controlsArea" style="display:none;">
+  <p class="filter-label">長さフィルター（YouTube API の videoDuration）</p>
+  <div>
+    <button type="button" class="filter-btn active" data-duration="any">すべて</button>
+    <button type="button" class="filter-btn" data-duration="medium">4分以上</button>
+    <button type="button" class="filter-btn" data-duration="long">20分以上</button>
+  </div>
+</div>
+
+<div class="main" id="mainArea">
+  <div id="channelView" style="display:none;">
+    <button type="button" class="btn-sub" id="channelBackBtn">&#8592; 戻る</button>
+    <div class="channel-header">
+      <img id="channelViewIcon" class="channel-view-icon" alt="" style="display:none;" data-channel-icon-for="">
+      <span id="channelViewAvatarFallback" class="channel-view-fallback" data-channel-fallback-for="">?</span>
+      <div class="channel-header-info">
+        <h2 id="channelViewName" class="channel-view-name"></h2>
+        <p id="channelViewMeta" class="channel-view-meta"></p>
+      </div>
+    </div>
+    <div class="channel-sub-row">
+      <button type="button" class="btn-sub" id="channelSubBtn">＋ 登録する</button>
+    </div>
+    <div class="channel-tabs">
+      <button type="button" class="channel-tab-btn active" id="channelTabVideoBtn">動画</button>
+      <button type="button" class="channel-tab-btn" id="channelTabLiveBtn">ライブ</button>
+    </div>
+    <p id="channelStatus"></p>
+    <div id="channelVideoList"></div>
+  </div>
+  <div id="homeSection">
+    <h2 class="home-heading">ホームのおすすめ</h2>
+    <p class="home-note" id="homeRecNote">検索・お気に入り・再生履歴・登録チャンネルが増えると、ここに合わせたおすすめが表示されます。</p>
+    <div id="historyArea"></div>
+    <div id="homeEmptyBox" class="empty-box" style="display:none;">
+      <strong>まずは検索しましょう</strong><br>
+      まだ検索履歴・お気に入り・再生履歴・登録チャンネルがありません。検索画面で動画を探したり、お気に入りに保存したり、チャンネルを登録したりすると、ここに合わせたおすすめが表示されます。
+      <br><button type="button" class="btn-go-search" id="homeGoSearchBtn">検索画面を開く</button>
+    </div>
+    <p id="homeRecStatus"></p>
+    <div id="homeRecList"></div>
+    <button type="button" id="homeLoadMoreBtn" style="display:none;">もっと読み込む</button>
+  </div>
+  <div id="searchResultsSection" style="display:none;">
+    <h2 class="section-heading">検索結果</h2>
+    <div id="statusMsg">キーワードを入力して「検索」を押すと、ここに結果が表示されます。タイトル・説明文に #shorts を含む動画は自動で除外されます。</div>
+    <div id="videoList"></div>
+    <button type="button" id="loadMoreBtn">もっと読み込む</button>
+  </div>
+  <div id="librarySection" style="display:none;">
+    <h2 class="section-heading">ライブラリ <span id="favCount"></span></h2>
+    <p class="home-note">タブでお気に入り・再生履歴・検索履歴・登録チャンネルを切り替えられます。ホームのおすすめはこの4つのデータ（お気に入り・検索履歴・再生履歴・登録チャンネル）から作られます。</p>
+    <div class="lib-tabs">
+      <button type="button" class="lib-tab-btn active" id="libTabFavBtn">お気に入り</button>
+      <button type="button" class="lib-tab-btn" id="libTabPlayBtn">再生履歴</button>
+      <button type="button" class="lib-tab-btn" id="libTabHistBtn">検索履歴</button>
+      <button type="button" class="lib-tab-btn" id="libTabSubBtn">登録チャンネル</button>
+    </div>
+    <div id="libTabFav">
+      <p id="libraryStatus"></p>
+      <div id="libraryList"></div>
+    </div>
+    <div id="libTabPlay" style="display:none;">
+      <div class="lib-filter-row">
+        <button type="button" class="btn-cal" id="playCalBtn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z" fill="currentColor"/></svg>日付で絞り込み</button>
+        <span id="playFilterLabel" class="filter-label"></span>
+        <button type="button" class="btn-clear-history" id="playFilterClearBtn" style="display:none;">絞り込みを解除</button>
+      </div>
+      <div id="playDatePicker" class="date-picker" style="display:none;">
+        <select id="playPickYear"></select> 年
+        <select id="playPickMonth"></select> 月
+        <select id="playPickDay"></select> 日
+        <br><button type="button" class="btn-sub" id="playPickOkBtn">この日で絞り込む</button>
+        <button type="button" class="btn-clear-history" id="playPickCancelBtn">キャンセル</button>
+      </div>
+      <p id="playHistoryStatus" class="home-note"></p>
+      <div id="playHistoryList"></div>
+      <button type="button" class="btn-clear-history" id="clearPlayHistoryBtn">再生履歴を消去</button>
+    </div>
+    <div id="libTabHist" style="display:none;">
+      <div class="lib-filter-row">
+        <button type="button" class="btn-cal" id="histCalBtn"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM5 8V6h14v2H5z" fill="currentColor"/></svg>日付で絞り込み</button>
+        <span id="histFilterLabel" class="filter-label"></span>
+        <button type="button" class="btn-clear-history" id="histFilterClearBtn" style="display:none;">絞り込みを解除</button>
+      </div>
+      <div id="histDatePicker" class="date-picker" style="display:none;">
+        <select id="histPickYear"></select> 年
+        <select id="histPickMonth"></select> 月
+        <select id="histPickDay"></select> 日
+        <br><button type="button" class="btn-sub" id="histPickOkBtn">この日で絞り込む</button>
+        <button type="button" class="btn-clear-history" id="histPickCancelBtn">キャンセル</button>
+      </div>
+      <p id="searchHistoryStatus" class="home-note"></p>
+      <div id="searchHistoryList"></div>
+      <button type="button" class="btn-clear-history" id="clearSearchHistoryBtn">検索履歴をすべて消去</button>
+    </div>
+    <div id="libTabSub" style="display:none;">
+      <p id="subStatus" class="home-note"></p>
+      <div id="subList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer-note" id="footerNote">
+  <p>仕組み：検索は YouTube Data API v3 で行い、取得した各動画のタイトルと説明文をチェックして「#shorts」（大文字・小文字不問）を含むものを除外してから表示します。長さフィルターは API の videoDuration パラメータで切り替えます（medium = 4〜20分、long = 20分超が API 側の区分です）。再生は YouTube 公式プレイヤーではなく、設定した外部プレイヤーのURLを使います。</p>
+</div>
+
+<div class="bottom-nav" id="bottomNav">
+  <button type="button" class="bottom-nav-btn active" id="navHomeBtn"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" fill="currentColor"/></svg></span>ホーム</button>
+  <button type="button" class="bottom-nav-btn" id="navSearchBtn"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="currentColor"/></svg></span>検索</button>
+  <button type="button" class="bottom-nav-btn" id="navLibraryBtn"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z" fill="currentColor"/></svg></span>ライブラリ</button>
+  <button type="button" class="bottom-nav-btn" id="navCloseBtn"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/></svg></span>とじる</button>
+</div>
+
+<script type="text/javascript">
+var LS_API_KEY = 'longtube_api_key';
+var LS_EMBED_BASE = 'longtube_embed_base';
+var LS_FAVORITES = 'longtube_favorites';
+var LS_HISTORY = 'longtube_search_history';
+var LS_CHANNEL_ICONS = 'longtube_channel_icons';
+var LS_PLAY_HISTORY = 'longtube_play_history';
+var LS_SUBSCRIPTIONS = 'longtube_subscriptions';
+var LS_THEME = 'longtube_theme';
+var APP_VERSION = '1.0.0';
+var HISTORY_MAX = 8;
+var PLAY_HISTORY_MAX = 20;
+var DEFAULT_HOME_QUERY = '作業用BGM 1時間';
+
+var apiKey = '';
+var embedBase = '';
+var currentDuration = 'any';
+var currentQuery = '';
+var nextPageToken = '';
+var currentView = 'home';
+var searchExecuted = false;
+var homeSeedUsed = '';
+var lastResults = [];
+var homeResults = [];
+var homeLoaded = false;
+var homeQueries = [];
+var homePageTokens = [];
+var homeSeenIds = {};
+var homeProfile = null;
+var homeLoadingMore = false;
+var nowPlaying = null;
+var channelIconCache = null;
+var channelIconPending = {};
+var currentChannelId = '';
+var currentChannelName = '';
+var currentChannelTab = 'video';
+var channelReturnView = 'home';
+var channelResults = [];
+var isChannelView = false;
+var isSettingsView = false;
+var currentSettingsTab = 'basic';
+var currentTheme = 'dark';
+
+function storageGet(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch (e) {
+    return null;
+  }
+}
+function storageSet(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function storageRemove(key) {
+  try {
+    window.localStorage.removeItem(key);
+  } catch (e) {}
+}
+
+function loadChannelIconCache() {
+  if (channelIconCache !== null) { return channelIconCache; }
+  channelIconCache = {};
+  var raw = storageGet(LS_CHANNEL_ICONS);
+  if (raw) {
+    try {
+      var obj = JSON.parse(raw);
+      if (obj && typeof obj === 'object') { channelIconCache = obj; }
+    } catch (e) {}
+  }
+  return channelIconCache;
+}
+function saveChannelIconCache() {
+  if (channelIconCache === null) { return; }
+  try { storageSet(LS_CHANNEL_ICONS, JSON.stringify(channelIconCache)); } catch (e) {}
+}
+function getCachedChannelIcon(channelId) {
+  if (!channelId) { return ''; }
+  var cache = loadChannelIconCache();
+  return cache[channelId] ? cache[channelId] : '';
+}
+function updateChannelIconElements(channelId, url) {
+  if (!channelId || !url) { return; }
+  var imgs = document.getElementsByTagName('img');
+  var i;
+  for (i = 0; i < imgs.length; i++) {
+    if (imgs[i].getAttribute('data-channel-icon-for') === channelId) {
+      imgs[i].onerror = makeIconErrorHandler(channelId);
+      imgs[i].src = url;
+      imgs[i].style.display = 'inline-block';
+    }
+  }
+  var spans = document.getElementsByTagName('span');
+  for (i = 0; i < spans.length; i++) {
+    if (spans[i].getAttribute('data-channel-fallback-for') === channelId) {
+      spans[i].style.display = 'none';
+    }
+  }
+}
+function fetchChannelIcon(channelId, callback) {
+  if (!channelId) { if (callback) { callback(''); } return; }
+  var cached = getCachedChannelIcon(channelId);
+  if (cached) {
+    updateChannelIconElements(channelId, cached);
+    if (callback) { callback(cached); }
+    return;
+  }
+  if (!apiKey) { if (callback) { callback(''); } return; }
+  if (channelIconPending[channelId]) {
+    if (callback) { channelIconPending[channelId].push(callback); }
+    return;
+  }
+  channelIconPending[channelId] = [];
+  if (callback) { channelIconPending[channelId].push(callback); }
+  var url = 'https://www.googleapis.com/youtube/v3/channels'
+    + '?part=snippet'
+    + '&id=' + encodeURIComponent(channelId)
+    + '&key=' + encodeURIComponent(apiKey);
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', url, true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    var iconUrl = '';
+    if (xhr.status === 200) {
+      try {
+        var data = JSON.parse(xhr.responseText);
+        if (data.items && data.items.length > 0) {
+          var sn = data.items[0].snippet ? data.items[0].snippet : {};
+          var th = sn.thumbnails ? sn.thumbnails : {};
+          if (th.default && th.default.url) { iconUrl = th.default.url; }
+          else if (th.medium && th.medium.url) { iconUrl = th.medium.url; }
+          else if (th.high && th.high.url) { iconUrl = th.high.url; }
+        }
+      } catch (e) {}
+    }
+    var cbs = channelIconPending[channelId] ? channelIconPending[channelId] : [];
+    delete channelIconPending[channelId];
+    if (iconUrl) {
+      var cache = loadChannelIconCache();
+      cache[channelId] = iconUrl;
+      channelIconCache = cache;
+      saveChannelIconCache();
+      updateChannelIconElements(channelId, iconUrl);
+    }
+    var j;
+    for (j = 0; j < cbs.length; j++) {
+      try { cbs[j](iconUrl); } catch (e2) {}
+    }
+  };
+  xhr.onerror = function () {
+    var cbs = channelIconPending[channelId] ? channelIconPending[channelId] : [];
+    delete channelIconPending[channelId];
+    var j;
+    for (j = 0; j < cbs.length; j++) {
+      try { cbs[j](''); } catch (e2) {}
+    }
+  };
+  try { xhr.send(null); } catch (e) {
+    delete channelIconPending[channelId];
+  }
+}
+function makeIconErrorHandler(channelId) {
+  return function () {
+    this.onerror = null;
+    this.removeAttribute('src');
+    this.style.display = 'none';
+    var spans = document.getElementsByTagName('span');
+    var i;
+    for (i = 0; i < spans.length; i++) {
+      if (spans[i].getAttribute('data-channel-fallback-for') === channelId) {
+        spans[i].style.display = 'inline-block';
+      }
+    }
+  };
+}
+function setupChannelIcon(imgEl, fallbackEl, channelId, channelName) {
+  if (!imgEl) { return; }
+  if (!channelId) {
+    imgEl.onerror = null;
+    imgEl.removeAttribute('src');
+    imgEl.setAttribute('data-channel-icon-for', '');
+    imgEl.style.display = 'none';
+    if (fallbackEl) {
+      fallbackEl.setAttribute('data-channel-fallback-for', '');
+      fallbackEl.style.display = 'inline-block';
+      var nm0 = channelName ? decodeEntities(channelName) : '';
+      fallbackEl.innerHTML = escapeHtml(nm0 ? nm0.substring(0, 1).toUpperCase() : '?');
+    }
+    return;
+  }
+  imgEl.setAttribute('data-channel-icon-for', channelId);
+  imgEl.alt = '';
+  imgEl.onerror = makeIconErrorHandler(channelId);
+  if (fallbackEl) {
+    fallbackEl.setAttribute('data-channel-fallback-for', channelId);
+    var nm = channelName ? decodeEntities(channelName) : '';
+    fallbackEl.innerHTML = escapeHtml(nm ? nm.substring(0, 1).toUpperCase() : '?');
+  }
+  var cached = getCachedChannelIcon(channelId);
+  if (cached) {
+    imgEl.src = cached;
+    imgEl.style.display = 'inline-block';
+    if (fallbackEl) { fallbackEl.style.display = 'none'; }
+  } else {
+    /* No src is set while loading / without an API key / on error, so the
+       browser never shows a broken-image frame; the letter placeholder
+       circle stays visible instead. */
+    imgEl.removeAttribute('src');
+    imgEl.style.display = 'none';
+    if (fallbackEl) { fallbackEl.style.display = 'inline-block'; }
+    fetchChannelIcon(channelId, null);
+  }
+}
+function retryChannelIcons() {
+  var imgs = document.getElementsByTagName('img');
+  var i;
+  for (i = 0; i < imgs.length; i++) {
+    var cid = imgs[i].getAttribute('data-channel-icon-for');
+    if (cid && !imgs[i].getAttribute('src')) {
+      fetchChannelIcon(cid, null);
+    }
+  }
+}
+function makeChannelRow(video) {
+  var row = document.createElement('div');
+  row.className = 'card-channel-row';
+  var img = document.createElement('img');
+  img.className = 'channel-mini-img';
+  img.style.display = 'none';
+  var fb = document.createElement('span');
+  fb.className = 'channel-mini-fallback';
+  var nameSpan = document.createElement('span');
+  nameSpan.className = 'card-channel-name';
+  nameSpan.innerHTML = escapeHtml(decodeEntities(video.channel || ''));
+  if (video.channelId) {
+    setupChannelIcon(img, fb, video.channelId, video.channel || '');
+  } else {
+    fb.innerHTML = escapeHtml(video.channel ? decodeEntities(video.channel).substring(0, 1).toUpperCase() : '?');
+  }
+  row.appendChild(img);
+  row.appendChild(fb);
+  row.appendChild(nameSpan);
+  if (video.channelId) {
+    row.onclick = (function (v) {
+      return function () { openChannel(v.channelId, v.channel || ''); };
+    })(video);
+  }
+  return row;
+}
+
+function loadSettings() {
+  var k = storageGet(LS_API_KEY);
+  var b = storageGet(LS_EMBED_BASE);
+  apiKey = k ? k : '';
+  embedBase = b ? b : '';
+  document.getElementById('apiKeyInput').value = apiKey;
+  document.getElementById('embedBaseInput').value = embedBase;
+  applyTheme(storageGet(LS_THEME) === 'light' ? 'light' : 'dark');
+}
+
+/* ----- Theme (dark / light, persisted) ----- */
+function applyTheme(theme) {
+  currentTheme = theme === 'light' ? 'light' : 'dark';
+  document.body.className = currentTheme === 'light' ? 'light-theme' : '';
+  var darkBtn = document.getElementById('themeDarkBtn');
+  if (darkBtn) { darkBtn.className = 'theme-btn' + (currentTheme === 'dark' ? ' active' : ''); }
+  var lightBtn = document.getElementById('themeLightBtn');
+  if (lightBtn) { lightBtn.className = 'theme-btn' + (currentTheme === 'light' ? ' active' : ''); }
+}
+
+function setTheme(theme) {
+  storageSet(LS_THEME, theme === 'light' ? 'light' : 'dark');
+  applyTheme(theme);
+}
+
+/* ----- Backup: JSON export / import -----
+   The API key is stored in the JSON as a UTF-8 byte array (apiKeyBytes),
+   never as a plain string. In the settings screen it stays a normal
+   text field; only the exported JSON uses the binary form. */
+var exportObjectUrl = '';
+
+function utf8Encode(str) {
+  var bytes = [];
+  var i = 0;
+  while (i < str.length) {
+    var code = str.charCodeAt(i);
+    if (code < 0x80) {
+      bytes.push(code);
+      i += 1;
+    } else if (code < 0x800) {
+      bytes.push(0xC0 | (code >> 6));
+      bytes.push(0x80 | (code & 0x3F));
+      i += 1;
+    } else if (code >= 0xD800 && code <= 0xDBFF && i + 1 < str.length) {
+      var low = str.charCodeAt(i + 1);
+      if (low >= 0xDC00 && low <= 0xDFFF) {
+        var cp = 0x10000 + ((code - 0xD800) << 10) + (low - 0xDC00);
+        bytes.push(0xF0 | (cp >> 18));
+        bytes.push(0x80 | ((cp >> 12) & 0x3F));
+        bytes.push(0x80 | ((cp >> 6) & 0x3F));
+        bytes.push(0x80 | (cp & 0x3F));
+        i += 2;
+      } else {
+        bytes.push(0xEF, 0xBF, 0xBD);
+        i += 1;
+      }
+    } else {
+      bytes.push(0xE0 | (code >> 12));
+      bytes.push(0x80 | ((code >> 6) & 0x3F));
+      bytes.push(0x80 | (code & 0x3F));
+      i += 1;
+    }
+  }
+  return bytes;
+}
+
+/* Returns the decoded string, or null when the byte array is malformed. */
+function utf8Decode(bytes) {
+  if (!Array.isArray(bytes)) { return null; }
+  var out = '';
+  var i = 0;
+  while (i < bytes.length) {
+    var b = bytes[i];
+    if (typeof b !== 'number' || b < 0 || b > 255 || Math.floor(b) !== b) { return null; }
+    if (b < 0x80) {
+      out += String.fromCharCode(b);
+      i += 1;
+    } else if (b >= 0xC2 && b <= 0xDF) {
+      if (i + 1 >= bytes.length) { return null; }
+      var b2 = bytes[i + 1];
+      if (typeof b2 !== 'number' || b2 < 0x80 || b2 > 0xBF) { return null; }
+      out += String.fromCharCode(((b & 0x1F) << 6) | (b2 & 0x3F));
+      i += 2;
+    } else if (b >= 0xE0 && b <= 0xEF) {
+      if (i + 2 >= bytes.length) { return null; }
+      var c2 = bytes[i + 1];
+      var c3 = bytes[i + 2];
+      if (typeof c2 !== 'number' || c2 < 0x80 || c2 > 0xBF || typeof c3 !== 'number' || c3 < 0x80 || c3 > 0xBF) { return null; }
+      out += String.fromCharCode(((b & 0x0F) << 12) | ((c2 & 0x3F) << 6) | (c3 & 0x3F));
+      i += 3;
+    } else if (b >= 0xF0 && b <= 0xF4) {
+      if (i + 3 >= bytes.length) { return null; }
+      var d2 = bytes[i + 1];
+      var d3 = bytes[i + 2];
+      var d4 = bytes[i + 3];
+      if (typeof d2 !== 'number' || d2 < 0x80 || d2 > 0xBF || typeof d3 !== 'number' || d3 < 0x80 || d3 > 0xBF || typeof d4 !== 'number' || d4 < 0x80 || d4 > 0xBF) { return null; }
+      var cp = ((b & 0x07) << 18) | ((d2 & 0x3F) << 12) | ((d3 & 0x3F) << 6) | (d4 & 0x3F);
+      if (cp > 0x10FFFF) { return null; }
+      cp -= 0x10000;
+      out += String.fromCharCode(0xD800 + (cp >> 10), 0xDC00 + (cp & 0x3FF));
+      i += 4;
+    } else {
+      return null;
+    }
+  }
+  return out;
+}
+
+function setBackupStatus(msg, isError) {
+  var el = document.getElementById('backupStatus');
+  if (!el) { return; }
+  el.innerHTML = escapeHtml(msg);
+  el.className = isError ? 'error' : '';
+}
+
+function buildExportData() {
+  return {
+    app: 'LegacyTube',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    subscriptions: loadSubscriptions(),
+    favorites: loadFavorites(),
+    playHistory: loadPlayHistory(),
+    searchHistory: loadHistoryEntries(),
+    embedBase: embedBase || '',
+    apiKeyBytes: utf8Encode(apiKey || '')
+  };
+}
+
+function exportBackup() {
+  var data = buildExportData();
+  var text = JSON.stringify(data, null, 2);
+  /* Keep the byte array on one line so the JSON stays readable. */
+  text = text.replace(/"apiKeyBytes": \[([\s\S]*?)\]/, function (m, inner) {
+    return '"apiKeyBytes": [' + inner.replace(/\s+/g, '') + ']';
+  });
+  var area = document.getElementById('exportText');
+  if (area) { area.value = text; }
+  var link = document.getElementById('exportDownloadLink');
+  var canDownload = false;
+  try {
+    if (typeof Blob !== 'undefined' && typeof URL !== 'undefined' && URL.createObjectURL) {
+      if (exportObjectUrl && URL.revokeObjectURL) {
+        try { URL.revokeObjectURL(exportObjectUrl); } catch (e) {}
+      }
+      var blob = new Blob([text], { type: 'application/json' });
+      exportObjectUrl = URL.createObjectURL(blob);
+      if (link) {
+        link.href = exportObjectUrl;
+        link.style.display = 'inline-block';
+      }
+      canDownload = true;
+    }
+  } catch (e) {}
+  if (link && !canDownload) { link.style.display = 'none'; }
+  setBackupStatus('JSONを作成しました。ダウンロードするか、テキストをコピーして保存してください。', false);
+  if (area) {
+    try { area.focus(); area.select(); } catch (e) {}
+  }
+}
+
+function filterObjectArray(arr) {
+  var out = [];
+  var i;
+  for (i = 0; i < arr.length; i++) {
+    if (arr[i] && typeof arr[i] === 'object' && !Array.isArray(arr[i])) { out.push(arr[i]); }
+  }
+  return out;
+}
+
+function importBackup(text) {
+  var data;
+  try {
+    data = JSON.parse(text);
+  } catch (e) {
+    setBackupStatus('JSONの読み込みに失敗しました。形式が正しいか確認してください。', true);
+    return false;
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    setBackupStatus('JSONの形式が正しくありません。Legacy Tubeで作成したJSONを読み込んでください。', true);
+    return false;
+  }
+  var restored = [];
+  var skipped = [];
+  if (Array.isArray(data.subscriptions)) {
+    var subs = filterObjectArray(data.subscriptions);
+    storageSet(LS_SUBSCRIPTIONS, JSON.stringify(subs));
+    restored.push('登録チャンネル ' + subs.length + ' 件');
+  } else if (typeof data.subscriptions !== 'undefined') {
+    skipped.push('登録チャンネル');
+  }
+  if (Array.isArray(data.favorites)) {
+    var favs = filterObjectArray(data.favorites);
+    storageSet(LS_FAVORITES, JSON.stringify(favs));
+    restored.push('お気に入り ' + favs.length + ' 件');
+  } else if (typeof data.favorites !== 'undefined') {
+    skipped.push('お気に入り');
+  }
+  if (Array.isArray(data.playHistory)) {
+    var plays = filterObjectArray(data.playHistory);
+    storageSet(LS_PLAY_HISTORY, JSON.stringify(plays));
+    restored.push('再生履歴 ' + plays.length + ' 件');
+  } else if (typeof data.playHistory !== 'undefined') {
+    skipped.push('再生履歴');
+  }
+  if (Array.isArray(data.searchHistory)) {
+    storageSet(LS_HISTORY, JSON.stringify(data.searchHistory));
+    restored.push('検索履歴 ' + data.searchHistory.length + ' 件');
+  } else if (typeof data.searchHistory !== 'undefined') {
+    skipped.push('検索履歴');
+  }
+  if (typeof data.embedBase === 'string') {
+    embedBase = data.embedBase;
+    storageSet(LS_EMBED_BASE, embedBase);
+    restored.push('埋め込みプレイヤーのベースURL');
+  } else if (typeof data.embedBase !== 'undefined') {
+    skipped.push('埋め込みプレイヤーのベースURL');
+  }
+  var keyRestored = false;
+  if (Array.isArray(data.apiKeyBytes)) {
+    var decoded = utf8Decode(data.apiKeyBytes);
+    if (decoded !== null) {
+      apiKey = decoded;
+      storageSet(LS_API_KEY, apiKey);
+      keyRestored = true;
+      restored.push('APIキー');
+    }
+  }
+  if (!keyRestored && typeof data.apiKey === 'string') {
+    apiKey = data.apiKey;
+    storageSet(LS_API_KEY, apiKey);
+    keyRestored = true;
+    restored.push('APIキー');
+  }
+  if (!keyRestored && (typeof data.apiKeyBytes !== 'undefined' || typeof data.apiKey !== 'undefined')) {
+    skipped.push('APIキー（形式が不正なため）');
+  }
+  if (restored.length === 0) {
+    setBackupStatus('復元できるデータがありませんでした。JSONの中身を確認してください。', true);
+    return false;
+  }
+  document.getElementById('apiKeyInput').value = apiKey;
+  document.getElementById('embedBaseInput').value = embedBase;
+  updateFavCount();
+  renderHistory();
+  renderLibrary();
+  updateChannelSubBtn();
+  retryChannelIcons();
+  homeLoaded = false;
+  homeSeedUsed = '';
+  if (nowPlaying) {
+    var url = embedBase ? embedBase + nowPlaying.id : '#';
+    document.getElementById('externalLink').href = url;
+  }
+  if (currentView === 'home' && !isChannelView) { refreshHomeRecommendations(); }
+  var msg = restored.join('、') + ' を復元しました。';
+  if (skipped.length > 0) {
+    msg += ' ' + skipped.join('、') + ' は復元できませんでした。';
+  }
+  setBackupStatus(msg, false);
+  return true;
+}
+
+function loadFavorites() {
+  var raw = storageGet(LS_FAVORITES);
+  if (!raw) { return []; }
+  try {
+    var arr = JSON.parse(raw);
+    if (arr && typeof arr.length === 'number') { return arr; }
+  } catch (e) {}
+  return [];
+}
+function saveFavorites(favs) {
+  storageSet(LS_FAVORITES, JSON.stringify(favs));
+  updateFavCount();
+}
+function updateFavCount() {
+  var favs = loadFavorites();
+  var el = document.getElementById('favCount');
+  if (el) { el.innerHTML = favs.length > 0 ? '(' + favs.length + ')' : ''; }
+}
+function isFavorite(videoId) {
+  var favs = loadFavorites();
+  var i;
+  for (i = 0; i < favs.length; i++) {
+    if (favs[i].id === videoId) { return true; }
+  }
+  return false;
+}
+function loadSubscriptions() {
+  var raw = storageGet(LS_SUBSCRIPTIONS);
+  if (!raw) { return []; }
+  try {
+    var arr = JSON.parse(raw);
+    if (arr && typeof arr.length === 'number') { return arr; }
+  } catch (e) {}
+  return [];
+}
+function saveSubscriptions(subs) {
+  storageSet(LS_SUBSCRIPTIONS, JSON.stringify(subs));
+}
+function isSubscribed(channelId) {
+  if (!channelId) { return false; }
+  var subs = loadSubscriptions();
+  var i;
+  for (i = 0; i < subs.length; i++) {
+    if (subs[i].channelId === channelId) { return true; }
+  }
+  return false;
+}
+function toggleSubscription(channelId, channelName) {
+  if (!channelId) { return false; }
+  var subs = loadSubscriptions();
+  var i;
+  var found = -1;
+  for (i = 0; i < subs.length; i++) {
+    if (subs[i].channelId === channelId) { found = i; break; }
+  }
+  if (found >= 0) {
+    var name = subs[found].channelName || channelName || '';
+    if (!window.confirm('「' + name + '」の登録を解除しますか？')) { return false; }
+    subs.splice(found, 1);
+  } else {
+    subs.unshift({ channelId: channelId, channelName: channelName || '' });
+  }
+  saveSubscriptions(subs);
+  homeLoaded = false;
+  homeSeedUsed = '';
+  return found < 0;
+}
+function updateChannelSubBtn() {
+  var btn = document.getElementById('channelSubBtn');
+  if (!btn) { return; }
+  if (isSubscribed(currentChannelId)) {
+    btn.innerHTML = '登録済み（解除する）';
+  } else {
+    btn.innerHTML = '＋ 登録する';
+  }
+}
+function loadHistoryEntries() {
+  var raw = storageGet(LS_HISTORY);
+  if (!raw) { return []; }
+  try {
+    var arr = JSON.parse(raw);
+    if (arr && typeof arr.length === 'number') {
+      var out = [];
+      var i;
+      for (i = 0; i < arr.length; i++) {
+        if (typeof arr[i] === 'string') {
+          out.push({ q: arr[i], at: null });
+        } else if (arr[i] && typeof arr[i].q === 'string') {
+          out.push({ q: arr[i].q, at: (typeof arr[i].at === 'number' ? arr[i].at : null) });
+        }
+      }
+      return out;
+    }
+  } catch (e) {}
+  return [];
+}
+function loadHistory() {
+  var entries = loadHistoryEntries();
+  var out = [];
+  var i;
+  for (i = 0; i < entries.length; i++) { out.push(entries[i].q); }
+  return out;
+}
+function saveHistoryQuery(q) {
+  if (!q) { return; }
+  var entries = loadHistoryEntries();
+  var out = [{ q: q, at: new Date().getTime() }];
+  var i;
+  for (i = 0; i < entries.length && out.length < HISTORY_MAX; i++) {
+    if (entries[i].q !== q) { out.push(entries[i]); }
+  }
+  storageSet(LS_HISTORY, JSON.stringify(out));
+  renderHistory();
+}
+function deleteHistoryQuery(q) {
+  var entries = loadHistoryEntries();
+  var out = [];
+  var i;
+  for (i = 0; i < entries.length; i++) {
+    if (entries[i].q !== q) { out.push(entries[i]); }
+  }
+  storageSet(LS_HISTORY, JSON.stringify(out));
+  renderHistory();
+  homeLoaded = false;
+  homeSeedUsed = '';
+  if (currentView === 'home' && !isChannelView) { loadHomeRecommendations(); }
+}
+function clearHistory() {
+  storageRemove(LS_HISTORY);
+  renderHistory();
+  homeLoaded = false;
+  homeSeedUsed = '';
+  if (currentView === 'home' && !isChannelView) { loadHomeRecommendations(); }
+}
+function loadPlayHistory() {
+  var raw = storageGet(LS_PLAY_HISTORY);
+  if (!raw) { return []; }
+  try {
+    var arr = JSON.parse(raw);
+    if (arr && typeof arr.length === 'number') { return arr; }
+  } catch (e) {}
+  return [];
+}
+function savePlayHistory(video) {
+  if (!video || !video.id) { return; }
+  var plays = loadPlayHistory();
+  var out = [{ id: video.id, title: video.title || '', thumb: video.thumb || '', channel: video.channel || '', channelId: video.channelId || '', date: video.date || '', playedAt: new Date().getTime() }];
+  var i;
+  for (i = 0; i < plays.length && out.length < PLAY_HISTORY_MAX; i++) {
+    if (plays[i].id !== video.id) { out.push(plays[i]); }
+  }
+  storageSet(LS_PLAY_HISTORY, JSON.stringify(out));
+}
+function clearPlayHistory() {
+  storageRemove(LS_PLAY_HISTORY);
+  homeLoaded = false;
+  homeSeedUsed = '';
+  if (currentView === 'home' && !isChannelView) { loadHomeRecommendations(); }
+}
+var currentLibTab = 'fav';
+var playFilterDate = '';
+var histFilterDate = '';
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function dateKeyOf(ts) {
+  if (!ts || typeof ts !== 'number' || isNaN(ts)) { return ''; }
+  var d = new Date(ts);
+  if (isNaN(d.getTime())) { return ''; }
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+function dateLabelOf(key) {
+  if (!key) { return '日付不明'; }
+  var parts = key.split('-');
+  if (parts.length !== 3) { return '日付不明'; }
+  return parseInt(parts[0], 10) + '年' + parseInt(parts[1], 10) + '月' + parseInt(parts[2], 10) + '日';
+}
+function effectivePlayTime(entry) {
+  if (entry && typeof entry.playedAt === 'number' && !isNaN(entry.playedAt)) { return entry.playedAt; }
+  if (entry && entry.date) {
+    var ts = Date.parse(entry.date);
+    if (!isNaN(ts)) { return ts; }
+  }
+  return 0;
+}
+function groupEntriesByDate(items, getTime) {
+  var sorted = items.slice(0);
+  sorted.sort(function (a, b) { return getTime(b) - getTime(a); });
+  var groups = [];
+  var i;
+  for (i = 0; i < sorted.length; i++) {
+    var key = dateKeyOf(getTime(sorted[i]));
+    var last = groups.length > 0 ? groups[groups.length - 1] : null;
+    if (!last || last.key !== key) {
+      groups.push({ key: key, label: dateLabelOf(key), items: [sorted[i]] });
+    } else {
+      last.items.push(sorted[i]);
+    }
+  }
+  return groups;
+}
+function renderHistory() {
+  var area = document.getElementById('historyArea');
+  if (!area) { return; }
+  area.innerHTML = '';
+  var hist = loadHistory();
+  if (hist.length === 0) { return; }
+  var label = document.createElement('p');
+  label.className = 'history-label';
+  label.innerHTML = '最近の検索（タップで再検索）';
+  area.appendChild(label);
+  var i;
+  for (i = 0; i < hist.length; i++) {
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'history-chip';
+    chip.innerHTML = escapeHtml(hist[i]);
+    chip.onclick = (function (word) {
+      return function () {
+        document.getElementById('searchInput').value = word;
+        doSearch(false);
+      };
+    })(hist[i]);
+    area.appendChild(chip);
+  }
+  var clearBtn = document.createElement('button');
+  clearBtn.type = 'button';
+  clearBtn.className = 'btn-clear-history';
+  clearBtn.innerHTML = '履歴を消去';
+  clearBtn.onclick = function () { clearHistory(); };
+  area.appendChild(clearBtn);
+}
+
+function findVideoById(videoId) {
+  var i;
+  for (i = 0; i < channelResults.length; i++) {
+    if (channelResults[i].id === videoId) { return channelResults[i]; }
+  }
+  for (i = 0; i < lastResults.length; i++) {
+    if (lastResults[i].id === videoId) { return lastResults[i]; }
+  }
+  for (i = 0; i < homeResults.length; i++) {
+    if (homeResults[i].id === videoId) { return homeResults[i]; }
+  }
+  var favs = loadFavorites();
+  for (i = 0; i < favs.length; i++) {
+    if (favs[i].id === videoId) { return favs[i]; }
+  }
+  if (nowPlaying && nowPlaying.id === videoId) { return nowPlaying; }
+  return null;
+}
+function toggleFavorite(videoId) {
+  var video = findVideoById(videoId);
+  if (!video) { return; }
+  var favs = loadFavorites();
+  var i;
+  var found = -1;
+  for (i = 0; i < favs.length; i++) {
+    if (favs[i].id === videoId) { found = i; break; }
+  }
+  if (found >= 0) {
+    favs.splice(found, 1);
+  } else {
+    favs.push({ id: video.id, title: video.title, thumb: video.thumb, channel: video.channel, channelId: video.channelId || '' });
+  }
+  saveFavorites(favs);
+  refreshFavButtons();
+  if (currentView === 'library' && !isChannelView) { renderLibrary(); }
+  if (nowPlaying && nowPlaying.id === videoId) { updatePlayerFavBtn(); }
+}
+
+function escapeHtml(s) {
+  if (!s) { return ''; }
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+function decodeEntities(s) {
+  if (!s) { return ''; }
+  var t = document.createElement('textarea');
+  t.innerHTML = s;
+  return t.value;
+}
+function formatDate(iso) {
+  if (!iso) { return ''; }
+  var parts = String(iso).substring(0, 10).split('-');
+  if (parts.length !== 3) { return ''; }
+  return parts[0] + '/' + parts[1] + '/' + parts[2];
+}
+function setStatus(msg, isError) {
+  var el = document.getElementById('statusMsg');
+  el.innerHTML = escapeHtml(msg);
+  el.className = isError ? 'error' : '';
+  el.style.display = msg ? 'block' : 'none';
+}
+
+function hasShortsTag(item) {
+  var title = '';
+  var desc = '';
+  if (item.snippet) {
+    title = item.snippet.title || '';
+    desc = item.snippet.description || '';
+  }
+  var text = (title + ' ' + desc).toLowerCase();
+  return text.indexOf('#shorts') !== -1;
+}
+
+function buildCard(video) {
+  var card = document.createElement('div');
+  card.className = 'video-card';
+
+  var thumbWrap = document.createElement('div');
+  thumbWrap.className = 'thumb-wrap';
+  var img = document.createElement('img');
+  img.className = 'thumb-img';
+  img.src = video.thumb;
+  img.alt = decodeEntities(video.title);
+  img.setAttribute('loading', 'lazy');
+  thumbWrap.appendChild(img);
+  var badge = document.createElement('span');
+  badge.className = 'play-badge';
+  badge.innerHTML = '&#9654; 再生';
+  thumbWrap.appendChild(badge);
+  thumbWrap.onclick = (function (v) {
+    return function () { playVideo(v); };
+  })(video);
+  card.appendChild(thumbWrap);
+
+  var info = document.createElement('div');
+  info.className = 'video-info';
+
+  var favBtn = document.createElement('button');
+  favBtn.type = 'button';
+  favBtn.className = 'btn-fav' + (isFavorite(video.id) ? ' is-fav' : '');
+  favBtn.setAttribute('data-fav-id', video.id);
+  favBtn.innerHTML = isFavorite(video.id) ? '&#9733; 保存済' : '&#9734; 保存';
+  favBtn.onclick = (function (v) {
+    return function () { toggleFavorite(v.id); };
+  })(video);
+  info.appendChild(favBtn);
+
+  var titleEl = document.createElement('p');
+  titleEl.className = 'video-title';
+  titleEl.innerHTML = escapeHtml(decodeEntities(video.title));
+  titleEl.onclick = (function (v) {
+    return function () { playVideo(v); };
+  })(video);
+  info.appendChild(titleEl);
+
+  info.appendChild(makeChannelRow(video));
+
+  if (video.date) {
+    var dateEl = document.createElement('p');
+    dateEl.className = 'video-date';
+    dateEl.innerHTML = escapeHtml(formatDate(video.date));
+    info.appendChild(dateEl);
+  }
+  card.appendChild(info);
+  return card;
+}
+
+function refreshFavButtons() {
+  var btns = document.getElementsByTagName('button');
+  var i;
+  for (i = 0; i < btns.length; i++) {
+    var id = btns[i].getAttribute('data-fav-id');
+    if (id) {
+      var fav = isFavorite(id);
+      btns[i].className = 'btn-fav' + (fav ? ' is-fav' : '');
+      btns[i].innerHTML = fav ? '&#9733; 保存済' : '&#9734; 保存';
+    }
+  }
+}
+
+function renderResults(videos, append) {
+  var list = document.getElementById('videoList');
+  if (!append) { list.innerHTML = ''; }
+  var i;
+  for (i = 0; i < videos.length; i++) {
+    list.appendChild(buildCard(videos[i]));
+  }
+  var moreBtn = document.getElementById('loadMoreBtn');
+  moreBtn.style.display = nextPageToken ? 'block' : 'none';
+}
+
+function setLibraryStatus(msg) {
+  var el = document.getElementById('libraryStatus');
+  if (el) { el.innerHTML = escapeHtml(msg); }
+}
+function renderFavorites() {
+  var list = document.getElementById('libraryList');
+  if (!list) { return; }
+  list.innerHTML = '';
+  var favs = loadFavorites();
+  if (favs.length === 0) {
+    setLibraryStatus('');
+    var box = document.createElement('div');
+    box.className = 'empty-box';
+    box.innerHTML = '<strong>お気に入りはまだありません。</strong><br>検索結果やおすすめの「&#9734; 保存」を押すと、ここに一覧表示されます。保存データはこの端末の localStorage に入ります。';
+    list.appendChild(box);
+    return;
+  }
+  setLibraryStatus('お気に入り ' + favs.length + ' 件（タップで設定中のプレイヤーで再生）');
+  var i;
+  for (i = 0; i < favs.length; i++) {
+    list.appendChild(buildCard(favs[i]));
+  }
+}
+function renderSubscriptions() {
+  var list = document.getElementById('subList');
+  var statusEl = document.getElementById('subStatus');
+  if (!list) { return; }
+  list.innerHTML = '';
+  var subs = loadSubscriptions();
+  if (subs.length === 0) {
+    if (statusEl) { statusEl.innerHTML = '登録しているチャンネルはまだありません。チャンネル画面の「登録する」ボタンで登録できます。'; }
+    return;
+  }
+  if (statusEl) { statusEl.innerHTML = '登録チャンネル ' + subs.length + ' 件（タップでチャンネル画面を開く・「解除」で登録解除）'; }
+  var i;
+  for (i = 0; i < subs.length; i++) {
+    var wrap = document.createElement('div');
+    wrap.className = 'sub-row-wrap';
+    wrap.appendChild(makeChannelRow({ channel: subs[i].channelName, channelId: subs[i].channelId }));
+    var delBtn = document.createElement('button');
+    delBtn.type = 'button';
+    delBtn.className = 'btn-unsub';
+    delBtn.innerHTML = '解除';
+    delBtn.onclick = (function (sub) {
+      return function () {
+        toggleSubscription(sub.channelId, sub.channelName);
+        renderSubscriptions();
+      };
+    })(subs[i]);
+    wrap.appendChild(delBtn);
+    list.appendChild(wrap);
+  }
+}
+function updateFilterRow(kind) {
+  var isPlay = (kind === 'play');
+  var label = document.getElementById(isPlay ? 'playFilterLabel' : 'histFilterLabel');
+  var clearBtn = document.getElementById(isPlay ? 'playFilterClearBtn' : 'histFilterClearBtn');
+  var d = isPlay ? playFilterDate : histFilterDate;
+  if (label) { label.innerHTML = d ? escapeHtml(dateLabelOf(d)) + ' のみ表示中' : ''; }
+  if (clearBtn) { clearBtn.style.display = d ? 'inline-block' : 'none'; }
+}
+function renderPlayHistory() {
+  var list = document.getElementById('playHistoryList');
+  var statusEl = document.getElementById('playHistoryStatus');
+  if (!list) { return; }
+  list.innerHTML = '';
+  updateFilterRow('play');
+  var plays = loadPlayHistory();
+  if (plays.length === 0) {
+    if (statusEl) { statusEl.innerHTML = 'まだ再生した動画はありません。'; }
+    return;
+  }
+  var filtered = plays;
+  var i;
+  if (playFilterDate) {
+    filtered = [];
+    for (i = 0; i < plays.length; i++) {
+      if (dateKeyOf(effectivePlayTime(plays[i])) === playFilterDate) { filtered.push(plays[i]); }
+    }
+    if (filtered.length === 0) {
+      if (statusEl) { statusEl.innerHTML = dateLabelOf(playFilterDate) + ' の再生履歴はありません。'; }
+      var box = document.createElement('div');
+      box.className = 'empty-box';
+      box.innerHTML = '<strong>その日の履歴はありません。</strong><br>別の日付を選ぶか、絞り込みを解除してください。';
+      list.appendChild(box);
+      return;
+    }
+  }
+  if (statusEl) {
+    statusEl.innerHTML = '再生履歴 ' + filtered.length + ' 件（新しい順・タップで再生）'
+      + (playFilterDate ? '　' + dateLabelOf(playFilterDate) + ' のみ表示中' : '');
+  }
+  var groups = groupEntriesByDate(filtered, effectivePlayTime);
+  var g;
+  for (g = 0; g < groups.length; g++) {
+    var h = document.createElement('h3');
+    h.className = 'date-group-heading';
+    h.innerHTML = escapeHtml(groups[g].label);
+    list.appendChild(h);
+    var j;
+    for (j = 0; j < groups[g].items.length; j++) {
+      list.appendChild(buildCard(groups[g].items[j]));
+    }
+  }
+}
+function makeHistoryChip(word) {
+  var chip = document.createElement('span');
+  chip.className = 'history-chip-row';
+  var wordBtn = document.createElement('button');
+  wordBtn.type = 'button';
+  wordBtn.className = 'history-chip history-chip-joined';
+  wordBtn.innerHTML = escapeHtml(word);
+  wordBtn.onclick = function () {
+    document.getElementById('searchInput').value = word;
+    doSearch(false);
+  };
+  var delBtn = document.createElement('button');
+  delBtn.type = 'button';
+  delBtn.className = 'history-chip-del';
+  delBtn.innerHTML = '&#215;';
+  delBtn.onclick = function () {
+    deleteHistoryQuery(word);
+    renderSearchHistoryTab();
+  };
+  chip.appendChild(wordBtn);
+  chip.appendChild(delBtn);
+  return chip;
+}
+function renderSearchHistoryTab() {
+  var list = document.getElementById('searchHistoryList');
+  var statusEl = document.getElementById('searchHistoryStatus');
+  if (!list) { return; }
+  list.innerHTML = '';
+  updateFilterRow('hist');
+  var entries = loadHistoryEntries();
+  if (entries.length === 0) {
+    if (statusEl) { statusEl.innerHTML = '検索履歴はまだありません。'; }
+    return;
+  }
+  var filtered = entries;
+  var i;
+  if (histFilterDate) {
+    filtered = [];
+    for (i = 0; i < entries.length; i++) {
+      if (dateKeyOf(entries[i].at || 0) === histFilterDate) { filtered.push(entries[i]); }
+    }
+    if (filtered.length === 0) {
+      if (statusEl) { statusEl.innerHTML = dateLabelOf(histFilterDate) + ' の検索履歴はありません。'; }
+      var box = document.createElement('div');
+      box.className = 'empty-box';
+      box.innerHTML = '<strong>その日の履歴はありません。</strong><br>別の日付を選ぶか、絞り込みを解除してください。';
+      list.appendChild(box);
+      return;
+    }
+  }
+  if (statusEl) {
+    statusEl.innerHTML = '検索履歴 ' + filtered.length + ' 件（新しい順・タップで再検索）'
+      + (histFilterDate ? '　' + dateLabelOf(histFilterDate) + ' のみ表示中' : '');
+  }
+  var groups = groupEntriesByDate(filtered, function (e) { return e.at || 0; });
+  var g;
+  for (g = 0; g < groups.length; g++) {
+    var h = document.createElement('h3');
+    h.className = 'date-group-heading';
+    h.innerHTML = escapeHtml(groups[g].label);
+    list.appendChild(h);
+    var wrap = document.createElement('div');
+    var j;
+    for (j = 0; j < groups[g].items.length; j++) {
+      wrap.appendChild(makeHistoryChip(groups[g].items[j].q));
+    }
+    list.appendChild(wrap);
+  }
+}
+function renderLibrary() {
+  renderFavorites();
+  renderSubscriptions();
+  renderPlayHistory();
+  renderSearchHistoryTab();
+  setLibTab(currentLibTab);
+}
+function setLibTab(tab) {
+  currentLibTab = tab;
+  var favBtn = document.getElementById('libTabFavBtn');
+  var playBtn = document.getElementById('libTabPlayBtn');
+  var histBtn = document.getElementById('libTabHistBtn');
+  var subBtn = document.getElementById('libTabSubBtn');
+  if (favBtn) { favBtn.className = 'lib-tab-btn' + (tab === 'fav' ? ' active' : ''); }
+  if (playBtn) { playBtn.className = 'lib-tab-btn' + (tab === 'play' ? ' active' : ''); }
+  if (histBtn) { histBtn.className = 'lib-tab-btn' + (tab === 'hist' ? ' active' : ''); }
+  if (subBtn) { subBtn.className = 'lib-tab-btn' + (tab === 'sub' ? ' active' : ''); }
+  var favPanel = document.getElementById('libTabFav');
+  var playPanel = document.getElementById('libTabPlay');
+  var histPanel = document.getElementById('libTabHist');
+  var subPanel = document.getElementById('libTabSub');
+  if (favPanel) { favPanel.style.display = (tab === 'fav') ? 'block' : 'none'; }
+  if (playPanel) { playPanel.style.display = (tab === 'play') ? 'block' : 'none'; }
+  if (histPanel) { histPanel.style.display = (tab === 'hist') ? 'block' : 'none'; }
+  if (subPanel) { subPanel.style.display = (tab === 'sub') ? 'block' : 'none'; }
+}
+function daysInMonth(year, month) {
+  if (month === 2) {
+    return ((year % 4 === 0 && year % 100 !== 0) || year % 400 === 0) ? 29 : 28;
+  }
+  if (month === 4 || month === 6 || month === 9 || month === 11) { return 30; }
+  return 31;
+}
+function fillSelectOptions(sel, from, to, selected) {
+  sel.innerHTML = '';
+  var v;
+  for (v = from; v <= to; v++) {
+    var opt = document.createElement('option');
+    opt.value = v;
+    opt.innerHTML = v;
+    if (v === selected) { opt.selected = true; }
+    sel.appendChild(opt);
+  }
+}
+function setupDatePicker(prefix, getFilter, setFilter, rerender) {
+  var yearSel = document.getElementById(prefix + 'PickYear');
+  var monthSel = document.getElementById(prefix + 'PickMonth');
+  var daySel = document.getElementById(prefix + 'PickDay');
+  var panel = document.getElementById(prefix + 'DatePicker');
+  var calBtn = document.getElementById(prefix + 'CalBtn');
+  var okBtn = document.getElementById(prefix + 'PickOkBtn');
+  var cancelBtn = document.getElementById(prefix + 'PickCancelBtn');
+  var clearBtn = document.getElementById(prefix + 'FilterClearBtn');
+  if (!yearSel || !monthSel || !daySel || !panel) { return; }
+  function refreshDays() {
+    var y = parseInt(yearSel.value, 10);
+    var m = parseInt(monthSel.value, 10);
+    var cur = parseInt(daySel.value, 10);
+    var max = daysInMonth(y, m);
+    if (isNaN(cur) || cur < 1) { cur = 1; }
+    if (cur > max) { cur = max; }
+    fillSelectOptions(daySel, 1, max, cur);
+  }
+  function openPicker() {
+    var now = new Date();
+    var cur = getFilter();
+    var y = now.getFullYear();
+    var m = now.getMonth() + 1;
+    var d = now.getDate();
+    if (cur) {
+      var parts = cur.split('-');
+      if (parts.length === 3) { y = parseInt(parts[0], 10); m = parseInt(parts[1], 10); d = parseInt(parts[2], 10); }
+    }
+    fillSelectOptions(yearSel, 2020, now.getFullYear(), y);
+    fillSelectOptions(monthSel, 1, 12, m);
+    fillSelectOptions(daySel, 1, daysInMonth(y, m), d);
+    panel.style.display = 'block';
+  }
+  if (calBtn) {
+    calBtn.onclick = function () {
+      if (panel.style.display === 'block') { panel.style.display = 'none'; }
+      else { openPicker(); }
+    };
+  }
+  yearSel.onchange = refreshDays;
+  monthSel.onchange = refreshDays;
+  if (okBtn) {
+    okBtn.onclick = function () {
+      var key = yearSel.value + '-' + pad2(parseInt(monthSel.value, 10)) + '-' + pad2(parseInt(daySel.value, 10));
+      setFilter(key);
+      panel.style.display = 'none';
+      rerender();
+    };
+  }
+  if (cancelBtn) { cancelBtn.onclick = function () { panel.style.display = 'none'; }; }
+  if (clearBtn) {
+    clearBtn.onclick = function () {
+      setFilter('');
+      panel.style.display = 'none';
+      rerender();
+    };
+  }
+}
+
+function buildRecItem(video) {
+  var item = document.createElement('div');
+  item.className = 'rec-item';
+
+  var thumb = document.createElement('div');
+  thumb.className = 'rec-thumb';
+  var img = document.createElement('img');
+  img.src = video.thumb;
+  img.alt = decodeEntities(video.title);
+  img.setAttribute('loading', 'lazy');
+  thumb.appendChild(img);
+  item.appendChild(thumb);
+
+  var info = document.createElement('div');
+  info.className = 'rec-info';
+  var titleEl = document.createElement('p');
+  titleEl.className = 'rec-title';
+  titleEl.innerHTML = escapeHtml(decodeEntities(video.title));
+  info.appendChild(titleEl);
+  var chEl = document.createElement('p');
+  chEl.className = 'rec-channel';
+  chEl.innerHTML = escapeHtml(decodeEntities(video.channel || ''));
+  if (video.channelId) {
+    chEl.style.cursor = 'pointer';
+    chEl.onclick = (function (v) {
+      return function (ev) {
+        if (ev && ev.stopPropagation) { ev.stopPropagation(); }
+        openChannel(v.channelId, v.channel || '');
+      };
+    })(video);
+  }
+  info.appendChild(chEl);
+  if (video.date) {
+    var dateEl = document.createElement('p');
+    dateEl.className = 'rec-date';
+    dateEl.innerHTML = escapeHtml(formatDate(video.date));
+    info.appendChild(dateEl);
+  }
+  item.appendChild(info);
+
+  item.onclick = (function (v) {
+    return function () { playVideo(v); };
+  })(video);
+  return item;
+}
+
+function renderRecommendations() {
+  var list = document.getElementById('recList');
+  list.innerHTML = '';
+  var count = 0;
+  var i;
+  for (i = 0; i < lastResults.length; i++) {
+    if (nowPlaying && lastResults[i].id === nowPlaying.id) { continue; }
+    list.appendChild(buildRecItem(lastResults[i]));
+    count++;
+  }
+  if (count === 0) {
+    var p = document.createElement('p');
+    p.className = 'rec-empty';
+    p.innerHTML = 'おすすめはありません。検索結果から動画を再生すると、他の動画がここに表示されます。';
+    list.appendChild(p);
+  }
+}
+
+function isPlayerOpen() {
+  return nowPlaying !== null;
+}
+function hideSearchUI() {
+  /* Search input area, quick-word chips, duration filters and search
+     results are all hidden together while the player is open. */
+  setSearchAreaVisible(false);
+  var controls = document.getElementById('controlsArea');
+  if (controls) { controls.style.display = 'none'; }
+  var resultsSec = document.getElementById('searchResultsSection');
+  if (resultsSec) { resultsSec.style.display = 'none'; }
+}
+function hideNonPlayerContent() {
+  /* While the player is open, only the player itself is shown: video,
+     title, channel row, external-browser link, favorite button and the
+     recommendations beside the player. Search UI, Home, Library and
+     the footer note are hidden, so scrolling down from the player
+     shows nothing extra. The channel view is left alone: it is a
+     separate screen reached from the channel row in the player. */
+  hideSearchUI();
+  var homeSec = document.getElementById('homeSection');
+  if (homeSec) { homeSec.style.display = 'none'; }
+  var libSec = document.getElementById('librarySection');
+  if (libSec) { libSec.style.display = 'none'; }
+  var footer = document.getElementById('footerNote');
+  if (footer) { footer.style.display = 'none'; }
+}
+function playVideo(video) {
+  if (!embedBase) {
+    setStatus('先に右上の設定ボタン（歯車アイコン）で埋め込みプレイヤーのベースURLを設定してください。', true);
+    toggleSettings(true);
+    window.scrollTo(0, 0);
+    return;
+  }
+  nowPlaying = video;
+  savePlayHistory(video);
+  var url = embedBase + video.id;
+  var area = document.getElementById('playerArea');
+  var frame = document.getElementById('playerFrame');
+  frame.src = url;
+  document.getElementById('playerTitle').innerHTML = escapeHtml(decodeEntities(video.title));
+  var chName = decodeEntities(video.channel || '');
+  document.getElementById('playerChannel').innerHTML = escapeHtml(chName);
+  var avatar = document.getElementById('playerChannelAvatar');
+  var pIcon = document.getElementById('playerChannelIcon');
+  setupChannelIcon(pIcon, avatar, video.channelId || '', chName);
+  var ext = document.getElementById('externalLink');
+  ext.href = url;
+  updatePlayerFavBtn();
+  renderRecommendations();
+  area.style.display = 'block';
+  if (isChannelView) { hideChannelView(); }
+  hideNonPlayerContent();
+  document.getElementById('navCloseBtn').style.display = 'block';
+  window.scrollTo(0, 0);
+}
+function updatePlayerFavBtn() {
+  var btn = document.getElementById('favPlayerBtn');
+  if (!nowPlaying) { return; }
+  if (isFavorite(nowPlaying.id)) {
+    btn.innerHTML = '&#9733; お気に入り済み（解除）';
+  } else {
+    btn.innerHTML = '&#9734; お気に入り';
+  }
+}
+function closePlayer() {
+  var area = document.getElementById('playerArea');
+  var frame = document.getElementById('playerFrame');
+  frame.src = '';
+  area.style.display = 'none';
+  nowPlaying = null;
+  document.getElementById('navCloseBtn').style.display = 'none';
+  /* Restore the view the user was on (and with it the footer and, for
+     the Search view, the search UI that playVideo() hid). If the
+     channel view is open, leave it as it is. */
+  if (!isChannelView) { showView(currentView); }
+}
+
+function setHomeStatus(msg) {
+  var el = document.getElementById('homeRecStatus');
+  if (el) { el.innerHTML = escapeHtml(msg); }
+}
+
+function tokenizeWords(text) {
+if (!text) { return [];}
+var t = decodeEntities(String(text)).toLowerCase();
+t = t.replace(/[\s　、。，．・／\/｜|:：;；!！?？「」『』（）()［］\[\]"'#＃\-_=+]+/g, ' ');
+var parts = t.split(' ');
+var out = [];
+var i;
+for (i = 0; i < parts.length; i++) {
+if (parts[i].length >= 2) { out.push(parts[i]);}
+}
+return out;
+}
+function addWordCounts(map, text, includePhrase) {
+var tokens = tokenizeWords(text);
+var i;
+for (i = 0; i < tokens.length; i++) {
+map[tokens[i]] = (map[tokens[i]] || 0) + 1;
+}
+if (includePhrase) {
+var phrase = decodeEntities(String(text || '')).toLowerCase().replace(/^\s+|\s+$/g, '');
+if (phrase.length >= 2) { map[phrase] = (map[phrase] || 0) + 1;}
+}
+}
+function buildHomeProfile() {
+var hist = loadHistory();
+var favs = loadFavorites();
+var plays = loadPlayHistory();
+var subs = loadSubscriptions();
+var profile = {
+hasData: (hist.length > 0 || favs.length > 0 || plays.length > 0 || subs.length > 0),
+historyCount: hist.length,
+favCount: favs.length,
+playCount: plays.length,
+subCount: subs.length,
+historyPhrases: [],
+favIds: {},
+playIds: {},
+subIds: {},
+favChannelCount: {},
+favChannelNameCount: {},
+playChannelCount: {},
+playChannelNameCount: {},
+subChannelNameCount: {},
+historyWordCount: {},
+favWordCount: {},
+playWordCount: {}
+};
+var i;
+for (i = 0; i < hist.length; i++) {
+profile.historyPhrases.push(decodeEntities(hist[i]).toLowerCase());
+addWordCounts(profile.historyWordCount, hist[i], true);
+}
+for (i = 0; i < favs.length; i++) {
+var f = favs[i];
+if (f.id) { profile.favIds[f.id] = true;}
+if (f.channelId) {
+profile.favChannelCount[f.channelId] = (profile.favChannelCount[f.channelId] || 0) + 1;
+}
+if (f.channel) {
+var cname = decodeEntities(f.channel).toLowerCase();
+profile.favChannelNameCount[cname] = (profile.favChannelNameCount[cname] || 0) + 1;
+addWordCounts(profile.favWordCount, f.channel, false);
+}
+if (f.title) { addWordCounts(profile.favWordCount, f.title, false);}
+}
+for (i = 0; i < plays.length; i++) {
+var p = plays[i];
+if (p.id) { profile.playIds[p.id] = true;}
+if (p.channelId) {
+profile.playChannelCount[p.channelId] = (profile.playChannelCount[p.channelId] || 0) + 1;
+}
+if (p.channel) {
+var pname = decodeEntities(p.channel).toLowerCase();
+profile.playChannelNameCount[pname] = (profile.playChannelNameCount[pname] || 0) + 1;
+addWordCounts(profile.playWordCount, p.channel, false);
+}
+if (p.title) { addWordCounts(profile.playWordCount, p.title, false);}
+}
+for (i = 0; i < subs.length; i++) {
+var s = subs[i];
+if (s.channelId) { profile.subIds[s.channelId] = true;}
+if (s.channelName) {
+var sname = decodeEntities(s.channelName).toLowerCase();
+profile.subChannelNameCount[sname] = (profile.subChannelNameCount[sname] || 0) + 1;
+}
+}
+return profile;
+}
+function profileSignature() {
+var hist = loadHistory();
+var favs = loadFavorites();
+var plays = loadPlayHistory();
+var subs = loadSubscriptions();
+var ids = [];
+var i;
+for (i = 0; i < favs.length; i++) { ids.push(favs[i].id + ':' + (favs[i].channelId || ''));}
+var playIds = [];
+for (i = 0; i < plays.length; i++) { playIds.push(plays[i].id + ':' + (plays[i].channelId || ''));}
+var subIds = [];
+for (i = 0; i < subs.length; i++) { subIds.push(subs[i].channelId || '');}
+return hist.join('|') + '#' + ids.join(',') + '#' + playIds.join(',') + '#' + subIds.join(',');
+}
+function topFavChannelIds(profile, limit) {
+var arr = [];
+var id;
+for (id in profile.favChannelCount) {
+if (profile.favChannelCount.hasOwnProperty(id)) {
+arr.push({ id: id, count: profile.favChannelCount[id]});
+}
+}
+arr.sort(function (a, b) { return b.count - a.count;});
+var out = [];
+var i;
+for (i = 0; i < arr.length && i < limit; i++) { out.push(arr[i].id);}
+return out;
+}
+function scoreHomeVideo(video, profile) {
+var score = 0;
+var i;
+/* Same channel as a favorite video: a big bonus. */
+if (video.channelId && profile.favChannelCount[video.channelId]) {
+score += 30 * Math.min(profile.favChannelCount[video.channelId], 3);
+}
+/* A subscribed channel's video: an explicit, ongoing interest. */
+if (video.channelId && profile.subIds[video.channelId]) {
+score += 50;
+}
+/* A channel the user has played before: a weaker repeat signal. */
+if (video.channelId && profile.playChannelCount[video.channelId]) {
+score += 15 * Math.min(profile.playChannelCount[video.channelId], 3);
+}
+var chName = decodeEntities(video.channel || '').toLowerCase();
+if (chName && profile.favChannelNameCount[chName]) {
+score += 20 * Math.min(profile.favChannelNameCount[chName], 3);
+}
+if (chName && profile.subChannelNameCount[chName]) {
+score += 25;
+}
+if (chName && profile.playChannelNameCount[chName]) {
+score += 10 * Math.min(profile.playChannelNameCount[chName], 3);
+}
+/* Title keywords that appear in the search history / favorites. */
+var tokens = tokenizeWords(video.title);
+var seenTok = {};
+for (i = 0; i < tokens.length; i++) {
+var tok = tokens[i];
+if (seenTok[tok]) { continue;}
+seenTok[tok] = true;
+if (profile.historyWordCount[tok]) { score += 6 * Math.min(profile.historyWordCount[tok], 3);}
+if (profile.favWordCount[tok]) { score += 4 * Math.min(profile.favWordCount[tok], 3);}
+if (profile.playWordCount[tok]) { score += 3 * Math.min(profile.playWordCount[tok], 3);}
+}
+/* Channel-name words that appear in the search history. */
+var chTokens = tokenizeWords(video.channel || '');
+var seenCh = {};
+for (i = 0; i < chTokens.length; i++) {
+var ct = chTokens[i];
+if (seenCh[ct]) { continue;}
+seenCh[ct] = true;
+if (profile.historyWordCount[ct]) { score += 10 * Math.min(profile.historyWordCount[ct], 3);}
+}
+/* A full history phrase inside the title is a strong match. */
+var titleText = decodeEntities(video.title || '').toLowerCase();
+for (i = 0; i < profile.historyPhrases.length; i++) {
+var ph = profile.historyPhrases[i];
+if (ph.length >= 3 && titleText.indexOf(ph)!== -1) { score += 15;}
+}
+/* Small freshness bonus so equally relevant newer videos float up. */
+if (video.date) {
+var ts = Date.parse(video.date);
+if (!isNaN(ts)) {
+var days = (new Date().getTime() - ts) / 86400000;
+if (days >= 0 && days <= 30) { score += 3;}
+else if (days > 30 && days <= 180) { score += 1;}
+}
+}
+return score;
+}
+function rankHomeVideos(videos, profile) {
+  var i;
+  for (i = 0; i < videos.length; i++) {
+    videos[i].score = scoreHomeVideo(videos[i], profile);
+  }
+  /* Diversity correction: greedily pick the best remaining video, but
+     (1) subtract a penalty for every already-placed video from the
+     same channel, and (2) never place three videos from the same
+     channel in a row while other channels are still available, so
+     one channel cannot fill the whole list. */
+  var remaining = videos.slice(0);
+  var ranked = [];
+  var shownCount = {};
+  while (remaining.length > 0) {
+    var lastCh = ranked.length > 0 ? (ranked[ranked.length - 1].channelId || '') : '';
+    var prevCh = ranked.length > 1 ? (ranked[ranked.length - 2].channelId || '') : '';
+    var bestIdx = -1;
+    var bestAdj = -1000000000;
+    var pass;
+    for (pass = 0; pass < 2 && bestIdx < 0; pass++) {
+      for (i = 0; i < remaining.length; i++) {
+        var v = remaining[i];
+        var ch = v.channelId || '';
+        if (pass === 0 && ch !== '' && ch === lastCh && ch === prevCh) { continue; }
+        var adj = v.score - 12 * (ch !== '' ? (shownCount[ch] || 0) : 0);
+        if (adj > bestAdj) { bestAdj = adj; bestIdx = i; }
+      }
+    }
+    if (bestIdx < 0) { bestIdx = 0; }
+    var picked = remaining.splice(bestIdx, 1)[0];
+    if (picked.channelId) { shownCount[picked.channelId] = (shownCount[picked.channelId] || 0) + 1; }
+    ranked.push(picked);
+  }
+  return ranked;
+}
+
+function loadHomeRecommendations() {
+var note = document.getElementById('homeRecNote');
+var list = document.getElementById('homeRecList');
+if (!list) { return;}
+var emptyBox = document.getElementById('homeEmptyBox');
+var profile = buildHomeProfile();
+if (!profile.hasData) {
+/* Both history and favorites are empty: no API calls and no
+recommendations, only the "まずは検索しましょう" guidance. */
+if (emptyBox) { emptyBox.style.display = 'block';}
+if (note) { note.innerHTML = '検索・お気に入り・再生履歴・登録チャンネルが増えると、ここに合わせたおすすめが表示されます。';}
+list.innerHTML = '';
+homeResults = [];
+homeQueries = [];
+homePageTokens = [];
+homeSeenIds = {};
+homeProfile = null;
+homeLoaded = false;
+homeSeedUsed = '';
+setHomeStatus('');
+updateHomeLoadMoreBtn();
+return;
+}
+if (emptyBox) { emptyBox.style.display = 'none';}
+homeSeedUsed = profileSignature();
+if (note) {
+note.innerHTML = 'お気に入り ' + profile.favCount + ' 件・再生履歴 ' + profile.playCount + ' 件・検索履歴 ' + profile.historyCount + ' 件・登録チャンネル ' + profile.subCount + ' 件をもとに、関連度スコアの高い順に並べています。';
+}
+if (!apiKey) {
+setHomeStatus('おすすめを表示するには、右上の設定ボタン（歯車アイコン）で APIキー を設定してください。');
+updateHomeLoadMoreBtn();
+return;
+}
+/* Candidate queries come from the aggregated profile: the most
+recent search words, then the most-favorited channels, then the
+subscribed channels (newest first). At most 6 queries in total. */
+var queries = [];
+var hist = loadHistory();
+var favs = loadFavorites();
+var subs = loadSubscriptions();
+var i;
+for (i = 0; i < hist.length && queries.length < 2; i++) {
+queries.push({ q: hist[i]});
+}
+var favChannels = topFavChannelIds(profile, 2);
+for (i = 0; i < favChannels.length && queries.length < 6; i++) {
+queries.push({ channelId: favChannels[i]});
+}
+for (i = 0; i < subs.length && queries.length < 6; i++) {
+if (subs[i].channelId) { queries.push({ channelId: subs[i].channelId}); }
+}
+if (queries.length === 0) {
+var plays = loadPlayHistory();
+if (plays.length > 0 && plays[0].channelId) { queries.push({ channelId: plays[0].channelId}); }
+else if (favs.length > 0 && favs[0].channel) { queries.push({ q: favs[0].channel});}
+else { queries.push({ q: DEFAULT_HOME_QUERY});}
+}
+setHomeStatus('おすすめを計算中...');
+homeQueries = queries;
+homePageTokens = [];
+for (i = 0; i < queries.length; i++) { homePageTokens.push(''); }
+homeSeenIds = {};
+homeProfile = profile;
+list.innerHTML = '';
+homeResults = [];
+fetchHomeQueries(homeQueries, homePageTokens, [], function (collected) {
+finishHomeRecommendations(collected, homeProfile);
+});
+}
+function homeHasMorePages() {
+  var i;
+  for (i = 0; i < homePageTokens.length; i++) {
+    if (homePageTokens[i]) { return true; }
+  }
+  return false;
+}
+function updateHomeLoadMoreBtn() {
+  var btn = document.getElementById('homeLoadMoreBtn');
+  if (!btn) { return; }
+  if (homeLoadingMore) {
+    btn.style.display = 'block';
+    btn.innerHTML = '読み込み中...';
+    return;
+  }
+  btn.innerHTML = 'もっと読み込む';
+  btn.style.display = (homeResults.length > 0 && homeHasMorePages()) ? 'block' : 'none';
+}
+function fetchHomeQueries(specs, tokens, collected, onDone) {
+  var idx = 0;
+  function next() {
+    if (idx >= specs.length) { onDone(collected); return; }
+    var spec = specs[idx];
+    var url = 'https://www.googleapis.com/youtube/v3/search'
+      + '?part=snippet'
+      + '&type=video'
+      + '&maxResults=15'
+      + '&key=' + encodeURIComponent(apiKey);
+    if (spec.channelId) {
+      url += '&channelId=' + encodeURIComponent(spec.channelId) + '&order=date';
+    } else {
+      url += '&q=' + encodeURIComponent(spec.q);
+    }
+    if (currentDuration && currentDuration !== 'any') {
+      url += '&videoDuration=' + encodeURIComponent(currentDuration);
+    }
+    if (tokens[idx]) { url += '&pageToken=' + encodeURIComponent(tokens[idx]); }
+    var myIdx = idx;
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      if (xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          tokens[myIdx] = data.nextPageToken || '';
+          var vids = parseSearchItems(data.items ? data.items : []);
+          var j;
+          for (j = 0; j < vids.length; j++) {
+            if (homeSeenIds[vids[j].id]) { continue; }
+            if (homeProfile && homeProfile.favIds[vids[j].id]) { continue; }
+            if (homeProfile && homeProfile.playIds[vids[j].id]) { continue; }
+            homeSeenIds[vids[j].id] = true;
+            collected.push(vids[j]);
+          }
+        } catch (e) {}
+      }
+      idx++;
+      next();
+    };
+    xhr.onerror = function () { idx++; next(); };
+    try { xhr.send(null); } catch (e) { idx++; next(); }
+  }
+  next();
+}
+function loadMoreHome() {
+  if (homeLoadingMore) { return; }
+  if (!homeHasMorePages()) { updateHomeLoadMoreBtn(); return; }
+  homeLoadingMore = true;
+  updateHomeLoadMoreBtn();
+  setHomeStatus('おすすめをさらに読み込み中...');
+  homeProfile = buildHomeProfile();
+  fetchHomeQueries(homeQueries, homePageTokens, [], function (collected) {
+    homeLoadingMore = false;
+    var ranked = rankHomeVideos(collected, homeProfile);
+    var list = document.getElementById('homeRecList');
+    if (ranked.length === 0) {
+      if (homeHasMorePages()) {
+        setHomeStatus('新しいおすすめは見つかりませんでした。もう一度「もっと読み込む」を押すと次のページを読み込みます。');
+      } else {
+        setHomeStatus('おすすめ ' + homeResults.length + ' 件（スコア順・#shorts は除外済み）');
+      }
+      updateHomeLoadMoreBtn();
+      return;
+    }
+    var i;
+    for (i = 0; i < ranked.length; i++) {
+      homeResults.push(ranked[i]);
+      if (list) { list.appendChild(buildCard(ranked[i])); }
+    }
+    setHomeStatus('おすすめ ' + homeResults.length + ' 件（スコア順・#shorts は除外済み）');
+    updateHomeLoadMoreBtn();
+  });
+}
+function finishHomeRecommendations(candidates, profile) {
+var list = document.getElementById('homeRecList');
+if (!list) { return;}
+var ranked = rankHomeVideos(candidates, profile);
+homeResults = ranked;
+homeLoaded = true;
+list.innerHTML = '';
+if (ranked.length === 0) {
+setHomeStatus('おすすめのロング動画が見つかりませんでした。検索・お気に入り・再生・登録チャンネルを増やすと精度が上がります。');
+updateHomeLoadMoreBtn();
+return;
+}
+setHomeStatus('おすすめ ' + ranked.length + ' 件（スコア順・#shorts は除外済み）');
+var i;
+for (i = 0; i < ranked.length; i++) {
+list.appendChild(buildCard(ranked[i]));
+}
+updateHomeLoadMoreBtn();
+}
+
+function setChannelStatus(msg) {
+  var el = document.getElementById('channelStatus');
+  if (el) { el.innerHTML = escapeHtml(msg); }
+}
+function setChannelTab(tab) {
+  currentChannelTab = tab;
+  var vBtn = document.getElementById('channelTabVideoBtn');
+  var lBtn = document.getElementById('channelTabLiveBtn');
+  if (vBtn) { vBtn.className = 'channel-tab-btn' + (tab === 'video' ? ' active' : ''); }
+  if (lBtn) { lBtn.className = 'channel-tab-btn' + (tab === 'live' ? ' active' : ''); }
+}
+function renderChannelVideos(videos) {
+  var list = document.getElementById('channelVideoList');
+  if (!list) { return; }
+  list.innerHTML = '';
+  channelResults = videos;
+  if (videos.length === 0) {
+    var box = document.createElement('div');
+    box.className = 'empty-box';
+    box.innerHTML = currentChannelTab === 'live' ? '<strong>ライブ配信が見つかりませんでした。</strong><br>このチャンネルのライブ／配信アーカイブ（#shorts 除外）は現在表示できるものがありません。' : '<strong>動画が見つかりませんでした。</strong><br>このチャンネルの通常動画（#shorts 除外）は現在表示できるものがありません。';
+    list.appendChild(box);
+    return;
+  }
+  var i;
+  for (i = 0; i < videos.length; i++) {
+    list.appendChild(buildCard(videos[i]));
+  }
+}
+function parseSearchItems(items) {
+  var videos = [];
+  var i;
+  for (i = 0; i < items.length; i++) {
+    var item = items[i];
+    if (!item.id || !item.id.videoId) { continue; }
+    if (hasShortsTag(item)) { continue; }
+    var sn = item.snippet ? item.snippet : {};
+    var thumb = '';
+    if (sn.thumbnails) {
+      if (sn.thumbnails.medium && sn.thumbnails.medium.url) { thumb = sn.thumbnails.medium.url; }
+      else if (sn.thumbnails.default && sn.thumbnails.default.url) { thumb = sn.thumbnails.default.url; }
+      else if (sn.thumbnails.high && sn.thumbnails.high.url) { thumb = sn.thumbnails.high.url; }
+    }
+    videos.push({
+      id: item.id.videoId,
+      title: sn.title || '',
+      thumb: thumb,
+      channel: sn.channelTitle || '',
+      channelId: sn.channelId || '',
+      date: sn.publishedAt || '',
+      liveBroadcastContent: sn.liveBroadcastContent || 'none'
+    });
+  }
+  return videos;
+}
+function loadChannelVideos() {
+  if (!apiKey) { setChannelStatus('表示するには、右上の設定ボタン（歯車アイコン）で APIキー を設定してください。'); renderChannelVideos([]); return; }
+  setChannelStatus('動画を読み込み中...');
+  document.getElementById('channelVideoList').innerHTML = '';
+  var url = 'https://www.googleapis.com/youtube/v3/search'
+    + '?part=snippet'
+    + '&type=video'
+    + '&channelId=' + encodeURIComponent(currentChannelId)
+    + '&maxResults=25'
+    + '&order=date'
+    + '&key=' + encodeURIComponent(apiKey);
+  if (currentDuration && currentDuration !== 'any') {
+    url += '&videoDuration=' + encodeURIComponent(currentDuration);
+  }
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', url, true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    if (xhr.status !== 200) { setChannelStatus('動画を取得できませんでした。APIキーとクォータをご確認ください。'); return; }
+    var data;
+    try { data = JSON.parse(xhr.responseText); } catch (e) { setChannelStatus('応答を読み取れませんでした。'); return; }
+    var all = parseSearchItems(data.items ? data.items : []);
+    var videos = [];
+    var i;
+    for (i = 0; i < all.length; i++) {
+      if (all[i].liveBroadcastContent === 'live' || all[i].liveBroadcastContent === 'upcoming') { continue; }
+      videos.push(all[i]);
+    }
+    setChannelStatus('通常動画 ' + videos.length + ' 件（#shorts は除外済み）');
+    renderChannelVideos(videos);
+  };
+  xhr.onerror = function () { setChannelStatus('通信エラーのため取得できませんでした。'); };
+  try { xhr.send(null); } catch (e) { setChannelStatus('取得を開始できませんでした。'); }
+}
+function loadChannelLive() {
+  if (!apiKey) { setChannelStatus('表示するには、右上の設定ボタン（歯車アイコン）で APIキー を設定してください。'); renderChannelVideos([]); return; }
+  setChannelStatus('ライブ配信を読み込み中...');
+  document.getElementById('channelVideoList').innerHTML = '';
+  var eventTypes = ['live', 'upcoming', 'completed'];
+  var collected = [];
+  var seen = {};
+  function fetchAt(idx) {
+    if (idx >= eventTypes.length) {
+      setChannelStatus('ライブ配信 ' + collected.length + ' 件（#shorts は除外済み）');
+      renderChannelVideos(collected);
+      return;
+    }
+    var et = eventTypes[idx];
+    var url = 'https://www.googleapis.com/youtube/v3/search'
+      + '?part=snippet'
+      + '&type=video'
+      + '&channelId=' + encodeURIComponent(currentChannelId)
+      + '&eventType=' + encodeURIComponent(et)
+      + '&maxResults=15'
+      + '&order=date'
+      + '&key=' + encodeURIComponent(apiKey);
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) { return; }
+      if (xhr.status === 200) {
+        try {
+          var data = JSON.parse(xhr.responseText);
+          var vids = parseSearchItems(data.items ? data.items : []);
+          var i;
+          for (i = 0; i < vids.length; i++) {
+            if (!seen[vids[i].id]) { seen[vids[i].id] = true; collected.push(vids[i]); }
+          }
+        } catch (e) {}
+      }
+      fetchAt(idx + 1);
+    };
+    xhr.onerror = function () { fetchAt(idx + 1); };
+    try { xhr.send(null); } catch (e) { fetchAt(idx + 1); }
+  }
+  fetchAt(0);
+}
+function loadChannelTabContent() {
+  if (currentChannelTab === 'live') { loadChannelLive(); } else { loadChannelVideos(); }
+}
+function fetchChannelInfo(channelId) {
+  if (!apiKey || !channelId) { return; }
+  var url = 'https://www.googleapis.com/youtube/v3/channels'
+    + '?part=snippet'
+    + '&id=' + encodeURIComponent(channelId)
+    + '&key=' + encodeURIComponent(apiKey);
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', url, true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    if (xhr.status !== 200) { return; }
+    try {
+      var data = JSON.parse(xhr.responseText);
+      if (!data.items || data.items.length === 0) { return; }
+      var sn = data.items[0].snippet ? data.items[0].snippet : {};
+      if (sn.title) {
+        currentChannelName = sn.title;
+        var nameEl = document.getElementById('channelViewName');
+        if (nameEl) { nameEl.innerHTML = escapeHtml(decodeEntities(sn.title)); }
+      }
+      var metaEl = document.getElementById('channelViewMeta');
+      if (metaEl) {
+        var desc = sn.description ? decodeEntities(sn.description) : '';
+        if (desc.length > 120) { desc = desc.substring(0, 120) + '...'; }
+        metaEl.innerHTML = escapeHtml(desc);
+      }
+      var th = sn.thumbnails ? sn.thumbnails : {};
+      var iconUrl = '';
+      if (th.default && th.default.url) { iconUrl = th.default.url; }
+      else if (th.medium && th.medium.url) { iconUrl = th.medium.url; }
+      else if (th.high && th.high.url) { iconUrl = th.high.url; }
+      if (iconUrl) {
+        var cache = loadChannelIconCache();
+        cache[channelId] = iconUrl;
+        channelIconCache = cache;
+        saveChannelIconCache();
+        updateChannelIconElements(channelId, iconUrl);
+      }
+    } catch (e) {}
+  };
+  try { xhr.send(null); } catch (e) {}
+}
+function setMainSectionsVisible(visible) {
+  var ids = ['homeSection', 'searchResultsSection', 'librarySection', 'controlsArea'];
+  var i;
+  for (i = 0; i < ids.length; i++) {
+    var el = document.getElementById(ids[i]);
+    if (el) { el.style.display = visible ? '' : 'none'; }
+  }
+  if (!visible) { setSearchAreaVisible(false); }
+}
+function openChannel(channelId, channelName) {
+  if (!channelId) { return; }
+  if (!isChannelView) {
+    channelReturnView = currentView;
+  }
+  currentChannelId = channelId;
+  currentChannelName = channelName || '';
+  isChannelView = true;
+  setChannelTab('video');
+  updateChannelSubBtn();
+  /* Hide every main section so only the channel view is on screen.
+     showView() restores exactly one of them when leaving. */
+  setMainSectionsVisible(false);
+  var view = document.getElementById('channelView');
+  if (view) { view.style.display = 'block'; }
+  var nameEl = document.getElementById('channelViewName');
+  if (nameEl) { nameEl.innerHTML = escapeHtml(decodeEntities(currentChannelName)); }
+  var metaEl = document.getElementById('channelViewMeta');
+  if (metaEl) { metaEl.innerHTML = ''; }
+  var iconImg = document.getElementById('channelViewIcon');
+  var fb = document.getElementById('channelViewAvatarFallback');
+  if (iconImg && fb) {
+    fb.style.display = 'inline-block';
+    setupChannelIcon(iconImg, fb, channelId, currentChannelName);
+  }
+  fetchChannelInfo(channelId);
+  loadChannelVideos();
+  window.scrollTo(0, 0);
+}
+function hideChannelView() {
+  /* Only hides the channel view itself. Restoring a main section is
+     showView()'s job, so the two never fight over display states. */
+  isChannelView = false;
+  currentChannelId = '';
+  var view = document.getElementById('channelView');
+  if (view) { view.style.display = 'none'; }
+  var list = document.getElementById('channelVideoList');
+  if (list) { list.innerHTML = ''; }
+  channelResults = [];
+}
+function closeChannelView() {
+  var rv = channelReturnView;
+  if (rv !== 'search' && rv !== 'library') { rv = 'home'; }
+  hideChannelView();
+  showView(rv);
+  window.scrollTo(0, 0);
+}
+
+function doSearch(isLoadMore) {
+  /* No search while the player is open: search form, history chips,
+     quick-word chips, load-more and duration-filter re-search all come
+     through here, so blocking here disables every entry point. */
+  if (isPlayerOpen()) { return; }
+  if (!apiKey) {
+    setStatus('先に右上の設定ボタン（歯車アイコン）で YouTube Data API v3 キーを入力してください。', true);
+    toggleSettings(true);
+    return;
+  }
+  var q = document.getElementById('searchInput').value;
+  q = q.replace(/^\s+|\s+$/g, '');
+  if (!isLoadMore) {
+    if (!q) {
+      setStatus('検索キーワードを入力してください。', true);
+      return;
+    }
+    currentQuery = q;
+    nextPageToken = '';
+    lastResults = [];
+    saveHistoryQuery(q);
+  }
+  showView('search');
+  searchExecuted = true;
+  setStatus('検索中...', false);
+  document.getElementById('loadMoreBtn').style.display = 'none';
+
+  var url = 'https://www.googleapis.com/youtube/v3/search'
+    + '?part=snippet'
+    + '&type=video'
+    + '&maxResults=25'
+    + '&q=' + encodeURIComponent(currentQuery)
+    + '&key=' + encodeURIComponent(apiKey);
+  if (currentDuration && currentDuration !== 'any') {
+    url += '&videoDuration=' + encodeURIComponent(currentDuration);
+  }
+  if (isLoadMore && nextPageToken) {
+    url += '&pageToken=' + encodeURIComponent(nextPageToken);
+  }
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', url, true);
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState !== 4) { return; }
+    if (xhr.status !== 200) {
+      var errMsg = '検索に失敗しました（HTTP ' + xhr.status + '）。APIキーとクォータをご確認ください。';
+      try {
+        var errData = JSON.parse(xhr.responseText);
+        if (errData && errData.error && errData.error.message) {
+          errMsg = 'APIエラー: ' + errData.error.message;
+        }
+      } catch (e) {}
+      setStatus(errMsg, true);
+      return;
+    }
+    var data;
+    try {
+      data = JSON.parse(xhr.responseText);
+    } catch (e) {
+      setStatus('APIの応答を読み取れませんでした。', true);
+      return;
+    }
+    nextPageToken = data.nextPageToken ? data.nextPageToken : '';
+    var items = data.items ? data.items : [];
+    var videos = [];
+    var skipped = 0;
+    var i;
+    for (i = 0; i < items.length; i++) {
+      var item = items[i];
+      if (!item.id || !item.id.videoId) { continue; }
+      if (hasShortsTag(item)) { skipped++; continue; }
+      var sn = item.snippet ? item.snippet : {};
+      var thumb = '';
+      if (sn.thumbnails) {
+        if (sn.thumbnails.medium && sn.thumbnails.medium.url) { thumb = sn.thumbnails.medium.url; }
+        else if (sn.thumbnails.default && sn.thumbnails.default.url) { thumb = sn.thumbnails.default.url; }
+        else if (sn.thumbnails.high && sn.thumbnails.high.url) { thumb = sn.thumbnails.high.url; }
+      }
+      videos.push({
+        id: item.id.videoId,
+        title: sn.title || '',
+        thumb: thumb,
+        channel: sn.channelTitle || '',
+        channelId: sn.channelId || '',
+        date: sn.publishedAt || ''
+      });
+    }
+    if (isLoadMore) {
+      for (i = 0; i < videos.length; i++) { lastResults.push(videos[i]); }
+    } else {
+      lastResults = videos;
+    }
+    if (!isLoadMore && videos.length === 0) {
+      document.getElementById('videoList').innerHTML = '';
+      var msg = '該当するロング動画が見つかりませんでした。';
+      if (skipped > 0) { msg += '（#shorts の動画 ' + skipped + ' 件を除外しました）'; }
+      msg += ' キーワードや長さフィルターを変えてお試しください。';
+      setStatus(msg, false);
+      return;
+    }
+    var totalMsg = '「' + currentQuery + '」のロング動画 ' + lastResults.length + ' 件を表示中';
+    if (skipped > 0) { totalMsg += ' / #shorts ' + skipped + ' 件を除外'; }
+    setStatus(totalMsg, false);
+    renderResults(videos, isLoadMore);
+  };
+  xhr.onerror = function () {
+    setStatus('通信エラーが発生しました。ネットワーク接続をご確認ください。', true);
+  };
+  try {
+    xhr.send(null);
+  } catch (e) {
+    setStatus('通信を開始できませんでした。', true);
+  }
+}
+
+function setNavActive(which) {
+  document.getElementById('navHomeBtn').className = 'bottom-nav-btn' + (which === 'home' ? ' active' : '');
+  document.getElementById('navSearchBtn').className = 'bottom-nav-btn' + (which === 'search' ? ' active' : '');
+  document.getElementById('navLibraryBtn').className = 'bottom-nav-btn' + (which === 'library' ? ' active' : '');
+}
+function setSearchAreaVisible(visible) {
+  var el = document.getElementById('searchArea');
+  if (el) { el.style.display = visible ? 'block' : 'none'; }
+}
+function showView(view) {
+  /* Single place that decides which main section is visible.
+     Any main-view switch also closes the channel view, so the bottom
+     navigation always leaves the channel screen. */
+  /* While the player is open, switching to any main view is disabled,
+     so Home, Search and Library can never appear under the player.
+     The player is closed with the bottom-nav x button, which restores
+     the view the user was on. */
+  if (isPlayerOpen()) { return; }
+  var footer = document.getElementById('footerNote');
+  if (footer) { footer.style.display = ''; }
+  if (isChannelView) { hideChannelView(); }
+  currentView = view;
+  var homeSec = document.getElementById('homeSection');
+  if (homeSec) { homeSec.style.display = view === 'home' ? 'block' : 'none'; }
+  var controls = document.getElementById('controlsArea');
+  if (controls) { controls.style.display = view === 'search' ? 'block' : 'none'; }
+  var resultsSec = document.getElementById('searchResultsSection');
+  if (resultsSec) { resultsSec.style.display = view === 'search' ? 'block' : 'none'; }
+  var libSec = document.getElementById('librarySection');
+  if (libSec) { libSec.style.display = view === 'library' ? 'block' : 'none'; }
+  setSearchAreaVisible(view === 'search');
+  setNavActive(view);
+  if (view === 'library') { renderLibrary(); }
+  if (view === 'home') { refreshHomeRecommendations(); }
+}
+function refreshHomeRecommendations() {
+  var profile = buildHomeProfile();
+  if (!profile.hasData) {
+    loadHomeRecommendations();
+    return;
+  }
+  if (!homeLoaded || homeSeedUsed !== profileSignature()) {
+    loadHomeRecommendations();
+  } else {
+    var emptyBox = document.getElementById('homeEmptyBox');
+    if (emptyBox) { emptyBox.style.display = 'none'; }
+  }
+}
+/* ----- Settings screen (independent view) -----
+   Wide screens show the 4-item menu on the left and the selected pane
+   on the right. Narrow screens show the menu as a list; tapping an
+   item adds .detail-open, which swaps the list for that pane, and the
+   back controls return to the list before leaving the screen. */
+function setSettingsTab(tab) {
+  currentSettingsTab = tab;
+  var tabs = ['basic', 'appearance', 'backup', 'info'];
+  var menuIds = { basic: 'settingsMenuBasic', appearance: 'settingsMenuAppearance', backup: 'settingsMenuBackup', info: 'settingsMenuInfo' };
+  var paneIds = { basic: 'settingsPaneBasic', appearance: 'settingsPaneAppearance', backup: 'settingsPaneBackup', info: 'settingsPaneInfo' };
+  var i;
+  for (i = 0; i < tabs.length; i++) {
+    var menuBtn = document.getElementById(menuIds[tabs[i]]);
+    if (menuBtn) { menuBtn.className = 'settings-menu-item' + (tabs[i] === tab ? ' active' : ''); }
+    var pane = document.getElementById(paneIds[tabs[i]]);
+    if (pane) { pane.style.display = tabs[i] === tab ? 'block' : 'none'; }
+  }
+}
+
+function openSettings(tab) {
+  isSettingsView = true;
+  var view = document.getElementById('settingsView');
+  if (tab) {
+    setSettingsTab(tab);
+    if (view) { view.className = 'detail-open'; }
+  } else if (view) {
+    view.className = '';
+  }
+  if (view) { view.style.display = 'block'; }
+  var topBar = document.getElementById('topBar');
+  if (topBar) { topBar.style.display = 'none'; }
+  var playerArea = document.getElementById('playerArea');
+  if (playerArea) { playerArea.style.display = 'none'; }
+  var mainArea = document.getElementById('mainArea');
+  if (mainArea) { mainArea.style.display = 'none'; }
+  var footer = document.getElementById('footerNote');
+  if (footer) { footer.style.display = 'none'; }
+  var bottomNav = document.getElementById('bottomNav');
+  if (bottomNav) { bottomNav.style.display = 'none'; }
+  window.scrollTo(0, 0);
+}
+
+function closeSettings() {
+  isSettingsView = false;
+  var view = document.getElementById('settingsView');
+  if (view) { view.style.display = 'none'; view.className = ''; }
+  var topBar = document.getElementById('topBar');
+  if (topBar) { topBar.style.display = ''; }
+  var mainArea = document.getElementById('mainArea');
+  if (mainArea) { mainArea.style.display = ''; }
+  var bottomNav = document.getElementById('bottomNav');
+  if (bottomNav) { bottomNav.style.display = ''; }
+  /* Restore the player and footer exactly as the playing state needs:
+     player visible and footer hidden while a video is open. The inner
+     section states inside mainArea were never touched, so Home /
+     Search / Library / channel come back as they were. */
+  var playerArea = document.getElementById('playerArea');
+  if (playerArea) { playerArea.style.display = isPlayerOpen() ? 'block' : 'none'; }
+  var footer = document.getElementById('footerNote');
+  if (footer) { footer.style.display = isPlayerOpen() ? 'none' : ''; }
+  window.scrollTo(0, 0);
+}
+
+function toggleSettings(forceOpen) {
+  if (forceOpen === true) {
+    /* Prompts like "set your API key" land directly on the Basic pane. */
+    openSettings('basic');
+  } else if (isSettingsView) {
+    closeSettings();
+  } else {
+    openSettings();
+  }
+}
+
+function setDuration(value, btn) {
+  currentDuration = value;
+  var btns = document.getElementsByTagName('button');
+  var i;
+  for (i = 0; i < btns.length; i++) {
+    if (btns[i].className.indexOf('filter-btn') !== -1) {
+      btns[i].className = 'filter-btn';
+    }
+  }
+  btn.className = 'filter-btn active';
+  if (searchExecuted && currentView === 'search' && currentQuery) { doSearch(false); }
+}
+
+function init() {
+  loadSettings();
+  updateFavCount();
+  renderHistory();
+  showView('home');
+
+  document.getElementById('settingsBtn').onclick = function () { toggleSettings(false); };
+  document.getElementById('settingsBackBtn').onclick = function () {
+    var view = document.getElementById('settingsView');
+    if (view && window.innerWidth <= 719 && view.className.indexOf('detail-open') !== -1) {
+      view.className = '';
+      window.scrollTo(0, 0);
+    } else {
+      closeSettings();
+    }
+  };
+  var backToListBtn = document.getElementById('settingsBackToList');
+  if (backToListBtn) {
+    backToListBtn.onclick = function () {
+      var view = document.getElementById('settingsView');
+      if (view) { view.className = ''; }
+      window.scrollTo(0, 0);
+    };
+  }
+  var menuTabs = [
+    ['settingsMenuBasic', 'basic'],
+    ['settingsMenuAppearance', 'appearance'],
+    ['settingsMenuBackup', 'backup'],
+    ['settingsMenuInfo', 'info']
+  ];
+  var mi;
+  for (mi = 0; mi < menuTabs.length; mi++) {
+    (function (btnId, tab) {
+      var btn = document.getElementById(btnId);
+      if (btn) {
+        btn.onclick = function () {
+          setSettingsTab(tab);
+          var view = document.getElementById('settingsView');
+          if (view) { view.className = 'detail-open'; }
+          window.scrollTo(0, 0);
+        };
+      }
+    })(menuTabs[mi][0], menuTabs[mi][1]);
+  }
+  var themeDarkBtn = document.getElementById('themeDarkBtn');
+  if (themeDarkBtn) { themeDarkBtn.onclick = function () { setTheme('dark'); }; }
+  var themeLightBtn = document.getElementById('themeLightBtn');
+  if (themeLightBtn) { themeLightBtn.onclick = function () { setTheme('light'); }; }
+  var versionEl = document.getElementById('appVersionText');
+  if (versionEl) { versionEl.innerHTML = 'バージョン ' + APP_VERSION; }
+  document.getElementById('saveSettingsBtn').onclick = function () {
+    var k = document.getElementById('apiKeyInput').value.replace(/^\s+|\s+$/g, '');
+    var b = document.getElementById('embedBaseInput').value.replace(/^\s+|\s+$/g, '');
+    apiKey = k;
+    embedBase = b;
+    storageSet(LS_API_KEY, k);
+    storageSet(LS_EMBED_BASE, b);
+    document.getElementById('settingsMsg').innerHTML = '保存しました。この端末の localStorage に記録されています。';
+    retryChannelIcons();
+    if (currentView === 'home' && !isChannelView) { refreshHomeRecommendations(); }
+    if (nowPlaying) {
+      var url = embedBase ? embedBase + nowPlaying.id : '#';
+      document.getElementById('externalLink').href = url;
+    }
+  };
+
+  var exportBtn = document.getElementById('exportBtn');
+  if (exportBtn) { exportBtn.onclick = function () { exportBackup(); }; }
+  var exportTextArea = document.getElementById('exportText');
+  if (exportTextArea) {
+    exportTextArea.onclick = function () {
+      try { exportTextArea.select(); } catch (e) {}
+    };
+  }
+  var importFileInput = document.getElementById('importFile');
+  if (importFileInput) {
+    importFileInput.onchange = function () {
+      var file = importFileInput.files && importFileInput.files[0];
+      if (!file) { return; }
+      if (typeof FileReader === 'undefined') {
+        setBackupStatus('この環境ではファイル読み込みが使えません。JSONを貼り付けてください。', true);
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        var area = document.getElementById('importText');
+        if (area) { area.value = String(reader.result || ''); }
+        setBackupStatus('ファイルを読み込みました。「JSONを読み込む」を押すと復元します。', false);
+      };
+      reader.onerror = function () {
+        setBackupStatus('ファイルの読み込みに失敗しました。', true);
+      };
+      reader.readAsText(file);
+    };
+  }
+  var importBtn = document.getElementById('importBtn');
+  if (importBtn) {
+    importBtn.onclick = function () {
+      var text = document.getElementById('importText').value;
+      if (!text || !text.replace(/^\s+|\s+$/g, '')) {
+        setBackupStatus('JSONを貼り付けるか、ファイルを選んでください。', true);
+        return;
+      }
+      if (!window.confirm('現在のデータを上書きして復元しますか？')) { return; }
+      importBackup(text);
+    };
+  }
+
+  document.getElementById('searchForm').onsubmit = function (ev) {
+    if (ev && ev.preventDefault) { ev.preventDefault(); }
+    doSearch(false);
+    return false;
+  };
+
+  document.getElementById('loadMoreBtn').onclick = function () { doSearch(true); };
+  var homeMoreBtn = document.getElementById('homeLoadMoreBtn');
+  if (homeMoreBtn) { homeMoreBtn.onclick = function () { loadMoreHome(); }; }
+  document.getElementById('favPlayerBtn').onclick = function () {
+    if (nowPlaying) { toggleFavorite(nowPlaying.id); }
+  };
+  var pRow = document.getElementById('playerChannelRow');
+  if (pRow) {
+    pRow.onclick = function () {
+      if (nowPlaying && nowPlaying.channelId) { openChannel(nowPlaying.channelId, nowPlaying.channel || ''); }
+    };
+  }
+  var chBack = document.getElementById('channelBackBtn');
+  if (chBack) { chBack.onclick = function () { closeChannelView(); }; }
+  var chVideoBtn = document.getElementById('channelTabVideoBtn');
+  if (chVideoBtn) { chVideoBtn.onclick = function () { if (currentChannelTab !== 'video') { setChannelTab('video'); loadChannelVideos(); } }; }
+  var chLiveBtn = document.getElementById('channelTabLiveBtn');
+  if (chLiveBtn) { chLiveBtn.onclick = function () { if (currentChannelTab !== 'live') { setChannelTab('live'); loadChannelLive(); } }; }
+  var chSubBtn = document.getElementById('channelSubBtn');
+  if (chSubBtn) {
+    chSubBtn.onclick = function () {
+      if (!currentChannelId) { return; }
+      toggleSubscription(currentChannelId, currentChannelName);
+      updateChannelSubBtn();
+    };
+  }
+  var clearPlayBtn = document.getElementById('clearPlayHistoryBtn');
+  if (clearPlayBtn) {
+    clearPlayBtn.onclick = function () {
+      clearPlayHistory();
+      renderPlayHistory();
+    };
+  }
+  var libFavBtn = document.getElementById('libTabFavBtn');
+  if (libFavBtn) { libFavBtn.onclick = function () { setLibTab('fav'); }; }
+  var libPlayBtn = document.getElementById('libTabPlayBtn');
+  if (libPlayBtn) { libPlayBtn.onclick = function () { setLibTab('play'); }; }
+  var libHistBtn = document.getElementById('libTabHistBtn');
+  if (libHistBtn) { libHistBtn.onclick = function () { setLibTab('hist'); }; }
+  var libSubBtn = document.getElementById('libTabSubBtn');
+  if (libSubBtn) { libSubBtn.onclick = function () { setLibTab('sub'); }; }
+  var clearHistBtn = document.getElementById('clearSearchHistoryBtn');
+  if (clearHistBtn) {
+    clearHistBtn.onclick = function () {
+      clearHistory();
+      renderSearchHistoryTab();
+    };
+  }
+  setupDatePicker('play', function () { return playFilterDate; }, function (v) { playFilterDate = v; }, renderPlayHistory);
+  setupDatePicker('hist', function () { return histFilterDate; }, function (v) { histFilterDate = v; }, renderSearchHistoryTab);
+  var goSearchBtn = document.getElementById('homeGoSearchBtn');
+  if (goSearchBtn) {
+    goSearchBtn.onclick = function () {
+      if (isPlayerOpen()) { return; }
+      showView('search');
+      window.scrollTo(0, 0);
+      var input = document.getElementById('searchInput');
+      if (input && input.focus) { input.focus(); }
+    };
+  }
+
+  document.getElementById('navHomeBtn').onclick = function () {
+    showView('home');
+    window.scrollTo(0, 0);
+  };
+  document.getElementById('navSearchBtn').onclick = function () {
+    if (isPlayerOpen()) { return; }
+    showView('search');
+    window.scrollTo(0, 0);
+    var input = document.getElementById('searchInput');
+    if (input && input.focus) { input.focus(); }
+  };
+  document.getElementById('navLibraryBtn').onclick = function () {
+    showView('library');
+    window.scrollTo(0, 0);
+  };
+  document.getElementById('navCloseBtn').onclick = function () { closePlayer(); };
+
+  var chips = document.getElementsByTagName('button');
+  var i;
+  for (i = 0; i < chips.length; i++) {
+    (function (btn) {
+      var q = btn.getAttribute('data-q');
+      if (q) {
+        btn.onclick = function () {
+          document.getElementById('searchInput').value = q;
+          doSearch(false);
+        };
+      }
+      var dur = btn.getAttribute('data-duration');
+      if (dur) {
+        btn.onclick = function () { setDuration(dur, btn); };
+      }
+    })(chips[i]);
+  }
+
+  if (!apiKey || !embedBase) {
+    var missing = [];
+    if (!apiKey) { missing.push('APIキー'); }
+    if (!embedBase) { missing.push('埋め込みプレイヤーURL'); }
+    setStatus('はじめに右上の設定ボタン（歯車アイコン）から ' + missing.join(' と ') + ' を設定してください。', false);
+  }
+}
+
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  init();
+} else if (document.addEventListener) {
+  document.addEventListener('DOMContentLoaded', init, false);
+} else {
+  window.onload = init;
+}
+</script>
+</body>
+</html>
