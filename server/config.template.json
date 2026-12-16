@@ -13,7 +13,7 @@
   "cors": false,
   "access_log": true,
   "log_file": "",
-  "github_repo": "",
+  "github_repo": "https://github.com/winfows110/Open-LegacyTube/",
   "github_token": "",
   "current_version": "0.0.0",
   "include_prerelease": false,
