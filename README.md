@@ -17,6 +17,8 @@ Open-Legacy-Tube/
 ├── LICENSE             # MIT License
 └── README.md           # 本ドキュメント
 
+---
+
 ✨ 主な特徴 (Features)
 1. ⚡ ES5準拠の独自軽量クライアント (web/LegacyTube.html)
 レガシーWebView完全対応: Android 5.0 標準の古い WebView でも確実に動作する ES5 準拠設計。
